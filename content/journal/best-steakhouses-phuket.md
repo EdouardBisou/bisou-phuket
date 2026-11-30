@@ -81,7 +81,7 @@ Choose by the evening you want. For the full dry-aged ritual and the island's de
 
 ## A French table for meat lovers in Cherngtalay
 
-At [Bisou](/), the beef shares the menu with truffle French toast, a whole seabass in salt crust flambéed in the room, and a black truffle pasta. The plates are made to share, so the Wellington arrives the way it should: in the middle of the table, sliced in front of you. The cocktail bar stays open to midnight, and our [late-night guide](/journal/late-night-dining-bang-tao) sets that against other kitchens nearby. [See the menu](/menu) and [book a table](/#reserve) in Cherngtalay.
+At [Bisou](/), the beef shares the menu with truffle French toast, a whole seabass in salt crust flambéed in the room, and a black truffle pasta. The plates are made to share, so the [Wellington](/journal/beef-wellington-phuket) arrives the way it should: in the middle of the table, sliced in front of you. The cocktail bar stays open to midnight, and our [late-night guide](/journal/late-night-dining-bang-tao) sets that against other kitchens nearby. [See the menu](/menu) and [book a table](/#reserve) in Cherngtalay.
 
 ## Frequently asked questions
 

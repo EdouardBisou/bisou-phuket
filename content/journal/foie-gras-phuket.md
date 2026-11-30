@@ -62,7 +62,7 @@ The French toast with foie gras and smoked eel can take caviar for THB 390 more 
 
 **Start with one of the small foie gras plates, share the terrine, and keep one of the two large dishes for the middle of the table.** The French toast and the scallop bite are small starters at THB 490. The terrine with French toast (THB 890) is a plate to share, and the foie gras vol-au-vent with duck confit (THB 990) is listed among the mains.
 
-The two centrepieces are listed under Chef Signature. The whole French pigeon, served with smoked eel and foie gras (THB 2,590), is the dish on the cover of this article. The beef Wellington, listed with foie gras and mushroom (THB 2,790), is carved at the table, the dish we feature in our guide to the [best steakhouses in Phuket](/journal/best-steakhouses-phuket) for anyone who wants beef inside a French dinner.
+The two centrepieces are listed under Chef Signature. The whole French pigeon, served with smoked eel and foie gras (THB 2,590), is the dish on the cover of this article. The [beef Wellington](/journal/beef-wellington-phuket), listed with foie gras and mushroom (THB 2,790), is carved at the table, the dish we feature in our guide to the [best steakhouses in Phuket](/journal/best-steakhouses-phuket) for anyone who wants beef inside a French dinner.
 
 Warm sourdough and French butter come to every table at no charge, as we explain in [bread and butter in Phuket](/journal/bread-and-butter-phuket).
 

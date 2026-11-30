@@ -62,7 +62,7 @@ Starters, listed as First Kiss on the menu, run from a 220 THB sea bream tartele
 
 ## What should I order at Bisou Phuket?
 
-**At Bisou Phuket, start with the truffle French toast (390 THB), share the beef Wellington carved at the table (2,790 THB) or the seabass in salt crust flambéed tableside (1,690 THB), and finish with the grand cru chocolate soufflé (450 THB).** That is the dinner most first-time tables build, and it is a good one. Prices are from our menu in November 2026 and change with the seasons; the [live menu](/menu) is always current.
+**At Bisou Phuket, start with the truffle French toast (390 THB), share the [beef Wellington carved at the table](/journal/beef-wellington-phuket) (2,790 THB) or the seabass in salt crust flambéed tableside (1,690 THB), and finish with the grand cru chocolate soufflé (450 THB).** That is the dinner most first-time tables build, and it is a good one. Prices are from our menu in November 2026 and change with the seasons; the [live menu](/menu) is always current.
 
 <div class="jp-dishes" aria-label="Signature dishes at Bisou Phuket">
   <div class="jp-dishes__t">
