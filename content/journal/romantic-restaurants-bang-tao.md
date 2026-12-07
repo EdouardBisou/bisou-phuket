@@ -148,6 +148,8 @@ Leilani is open Tuesday to Saturday, 6 to 10 PM, closed Sunday and Monday. The S
   <a class="btn btn--gilt" href="https://book.bistrochat.com/bisou-phuket" target="_blank" rel="noreferrer">Reserve a table</a>
 </div>
 
+For Valentine's Day, Sunday 14 February 2027, see [Valentine's Day dinner in Phuket](/journal/valentines-day-dinner-phuket), with two worked dinners for two at Bisou.
+
 ## Frequently asked questions
 
 ### What is the most romantic restaurant in Bang Tao?

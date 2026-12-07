@@ -119,6 +119,8 @@ For the full picture, read the [guide to Bisou Phuket](/journal/bisou-phuket-gui
   <a class="btn btn--gilt" href="https://book.bistrochat.com/bisou-phuket" target="_blank" rel="noreferrer">Book a table</a>
 </div>
 
+Sharing the Wellington on Valentine's Day? See [Valentine's Day dinner in Phuket](/journal/valentines-day-dinner-phuket) for a dinner for two built around it.
+
 ## Frequently asked questions
 
 ### Where can I eat beef Wellington in Phuket?
