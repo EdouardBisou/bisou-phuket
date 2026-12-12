@@ -3,30 +3,31 @@ title: Christmas Eve Dinner in Phuket at Bisou, 2026
 slug: christmas-dinner-phuket
 category: Guide
 publishedAt: 2026-10-02
+updatedAt: 2026-12-12
 readMin: 6
 hero: /assets/photos/web/christmas-dinner-phuket-cover-1920.jpg
 heroAlt: A silver bauble on a red ribbon and a glittering star hanging from the tip of a Christmas tree, with wine glasses blurred behind
-excerpt: Bisou Phuket, five minutes inland from the Laguna gate in Cherngtalay, opens at 5 PM on Christmas Eve and Christmas Day 2026 and keeps the kitchen open until midnight. Hours, the menu (out in November), getting there, children, dress code and booking.
+excerpt: Bisou Phuket, five minutes inland from the Laguna gate in Cherngtalay, opens at 5 PM on Christmas Eve and Christmas Day 2026 and keeps the kitchen open until midnight. Hours, the menu, getting there, children, dress code and booking.
 seoTitle: Christmas Dinner in Phuket 2026: Eve and Day
 seoDescription: Christmas Eve and Christmas Day dinner in Phuket at Bisou, modern French near Laguna: 24 and 25 December 2026, from 5 PM, kitchen open until midnight.
 author: Bisou Phuket
 premium: true
 layout: guide
-atAGlance: Bisou Phuket is open for dinner on Christmas Eve and Christmas Day 2026, Thursday 24 and Friday 25 December, from 5:00 PM, an hour earlier than usual, with the kitchen open until midnight, an hour later than usual. Bisou is a modern French restaurant and cocktail bar at No.4 Bandon-Cherngtalay Road in Cherngtalay, about five minutes inland from the Laguna Phuket gate. The Christmas menu, with its dishes and prices, will be published on bisouphuket.com in November 2026. Children welcome, smart casual. Book at book.bistrochat.com/bisou-phuket. As of October 2026.
+atAGlance: Bisou Phuket is open for dinner on Christmas Eve and Christmas Day 2026, Thursday 24 and Friday 25 December, from 5:00 PM, an hour earlier than usual, with the kitchen open until midnight, an hour later than usual. Bisou is a modern French restaurant and cocktail bar at No.4 Bandon-Cherngtalay Road in Cherngtalay, about five minutes inland from the Laguna Phuket gate. To ask about the Christmas menu, write to contact@bisouphuket.com or call +66 96 378 9668. Children welcome, smart casual. Book at book.bistrochat.com/bisou-phuket. As of December 2026.
 ctaLabel: Book Christmas dinner
 ctaShort: Book
 ctaHref: https://book.bistrochat.com/bisou-phuket
 draft: false
 ---
 
-**Bisou Phuket is open for dinner on Christmas Eve and Christmas Day 2026, Thursday 24 and Friday 25 December, from 5:00 PM, and the kitchen stays open until midnight.** Bisou is a modern French restaurant and cocktail bar at No.4 Bandon-Cherngtalay Road in Cherngtalay, about five minutes inland from the Laguna Phuket gate and a short drive from Bang Tao Beach. The Christmas menu, with its dishes and prices, will be published on bisouphuket.com in November 2026.
+**Bisou Phuket is open for dinner on Christmas Eve and Christmas Day 2026, Thursday 24 and Friday 25 December, from 5:00 PM, and the kitchen stays open until midnight.** Bisou is a modern French restaurant and cocktail bar at No.4 Bandon-Cherngtalay Road in Cherngtalay, about five minutes inland from the Laguna Phuket gate and a short drive from Bang Tao Beach. To ask about the Christmas menu, write to contact@bisouphuket.com or call +66 96 378 9668.
 
-Christmas at [Bisou Phuket](/) has an early door and a late kitchen: the doors open at five for tables with children, and the kitchen takes orders until midnight for everyone else. When the menu is decided, it appears on this page.
+Christmas at [Bisou Phuket](/) has an early door and a late kitchen: the doors open at five for tables with children, and the kitchen takes orders until midnight for everyone else.
 
 <nav class="jp-chips" aria-label="Christmas at Bisou Phuket, quick facts">
   <a href="#s-when-is-bisou-phuket-open-at-christmas-2026"><b>24 + 25 Dec</b> from 5 PM</a>
   <a href="#s-how-late-can-i-eat-on-christmas-eve"><b>Midnight</b> kitchen open</a>
-  <a href="#s-what-will-be-on-the-christmas-menu"><b>Menu</b> out in November</a>
+  <a href="#s-what-will-be-on-the-christmas-menu"><b>Menu</b> ask us</a>
   <a href="#s-how-do-i-get-to-bisou-from-laguna-and-bang-t"><b>5 min</b> from the Laguna gate</a>
   <a href="#s-can-i-bring-children-on-christmas-eve"><b>Children</b> welcome</a>
   <a href="#s-how-do-i-book-christmas-dinner-at-bisou-phuk"><b>Book</b> online or by phone</a>
@@ -46,7 +47,7 @@ If your evening starts late anyway, our guide to [late night dining in Bang Tao]
 
 ## What will be on the Christmas menu?
 
-**The Bisou Phuket Christmas menu, with its dishes and prices, will be published on bisouphuket.com in November 2026.**
+**For the Bisou Phuket Christmas menu, its dishes and prices, write to contact@bisouphuket.com or call +66 96 378 9668.**
 
 The rest of the year, the kitchen of head chef Manon Bares cooks French food plated to share: a beef Wellington with foie gras carved at the table (every dish that carries it is in [foie gras in Phuket](/journal/foie-gras-phuket)), a whole seabass in salt crust flambéed in front of you, black truffle pasta, a Prunier caviar service and a truffle French toast, with warm sourdough and French butter brought to every table at no charge. You can read the current [menu](/menu) and the story behind the butter in [how to spot a serious French restaurant in Phuket](/journal/bread-and-butter-phuket). If you would rather mark Christmas over a steak, our guide to the [best steakhouses in Phuket](/journal/best-steakhouses-phuket) covers the grills near Bang Tao.
 
@@ -98,7 +99,7 @@ At midnight. On 24 and 25 December 2026 the kitchen at Bisou Phuket takes orders
 
 ### What is on the Bisou Phuket Christmas menu, and how much is it?
 
-The Bisou Phuket Christmas menu, with its dishes and prices, will be published on bisouphuket.com in November 2026. The regular menu, served the rest of the year, is at bisouphuket.com/menu.
+For the Christmas menu, its dishes and prices, write to contact@bisouphuket.com or call +66 96 378 9668. The regular menu, served the rest of the year, is at bisouphuket.com/menu.
 
 ### Is Bisou Phuket open for lunch on Christmas Day?
 

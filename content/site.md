@@ -18,6 +18,7 @@ Single source of truth for the `/add-article` skill (and any content work) in th
 - **Area**: Cherngtalay, on Phuket's west coast, a short drive from Laguna, Boat Avenue and Bang Tao Beach.
 - **Nearest landmarks** (Phuket has no train): Laguna Phuket, Boat Avenue, Bang Tao Beach.
 - **Hours**: open nightly, 6:00 PM to midnight (12:00 AM). Dinner from 6:00 PM with the last food order around 11 PM; the cocktail bar runs to midnight. Owner-confirmed 2026-11-08: closing is midnight, not 1 AM (Google profile said 12 AM; the site had said 1 AM). Never write "dinner to midnight" or "dinner from 6 PM to midnight": the kitchen stops taking orders around 11 PM.
+- **Festive hours 2026** (owner-confirmed 2026-12-12): 24, 25 and 31 December, open from 5:00 PM, kitchen open until midnight. No Christmas or New Year's Eve menu is published for Phuket; do not promise a date for one.
 - **Phone**: +66 96 378 9668
 - **Email**: contact@bisouphuket.com
 - **Reservations**: https://book.bistrochat.com/bisou-phuket

@@ -623,6 +623,13 @@ function renderLlmsTxt(posts) {
     '- Dress code: smart casual, no flip-flops',
     '- Sister restaurant: Bisou Bangkok, a separate restaurant (https://bisoubangkok.com)',
     '',
+    ...(Date.now() < Date.parse('2027-01-01T00:00:00+07:00') ? [
+      '## Christmas and New Year\'s Eve 2026',
+      '- 24, 25 and 31 December 2026: open from 5 PM, kitchen open until midnight',
+      `- [Christmas dinner](${SITE_URL}/journal/christmas-dinner-phuket)`,
+      `- [New Year's Eve dinner](${SITE_URL}/journal/new-years-eve-dinner-phuket)`,
+      ''
+    ] : []),
     '## Key pages',
     `- [Home](${SITE_URL}/): the restaurant, concept and reservations`,
     ...aboutLine,

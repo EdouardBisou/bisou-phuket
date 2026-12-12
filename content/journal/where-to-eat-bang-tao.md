@@ -1,5 +1,5 @@
 ---
-title: "Where to Eat in Bang Tao and Cherngtalay: 27 Places, by the Evening You Want"
+title: "Bang Tao Restaurants: Where to Eat, 27 Places by the Evening You Want"
 slug: where-to-eat-bang-tao
 category: Guide
 publishedAt: 2026-06-13
@@ -8,8 +8,8 @@ readMin: 18
 hero: /assets/photos/web/hero-dining-kisses-1920.jpg
 heroAlt: "The candlelit dining room at Bisou, a modern French restaurant in Bang Tao, Cherngtalay, Phuket"
 excerpt: "Twenty-seven places across Boat Avenue, Lagoon Road, Porto de Phuket, the Cherngtalay independents and the inland corridor, with addresses, hours and what to order. Updated October 2026."
-seoTitle: "Where to Eat in Bang Tao, Phuket: 27 Places (2026)"
-seoDescription: "Where to eat in Bang Tao, Phuket: 27 restaurants across Boat Avenue, Lagoon Road, Porto de Phuket and Cherngtalay, with addresses, hours and what to order."
+seoTitle: "Bang Tao Restaurants: 27 Places to Eat (2026)"
+seoDescription: "Bang Tao restaurants, Phuket: 27 places across Boat Avenue, Lagoon Road, Porto de Phuket and Cherngtalay, with addresses, hours and what to order."
 author: Bisou Phuket
 authorRole: Editorial
 draft: false

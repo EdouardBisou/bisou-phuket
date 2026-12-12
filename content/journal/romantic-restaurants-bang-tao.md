@@ -7,7 +7,7 @@ publishedAt: 2026-09-01
 readMin: 13
 hero: /assets/photos/web/romantic-restaurants-bang-tao-cover-1920.jpg
 heroAlt: Two guests sharing a single strand of pasta in front of the kiss wall at Bisou, a modern French restaurant in Cherngtalay, Phuket
-excerpt: Ten rooms for two within a short drive of Laguna and Bang Tao Beach, from a MICHELIN-starred table at Trisara to dinner on the sand, a lotus pond, a jazz speakeasy and a hilltop above Layan. With prices, the table to ask for and the booking notes. Updated September 2026.
+excerpt: Ten rooms for two within a short drive of Laguna and Bang Tao Beach, from PRU at Trisara to dinner on the sand, a lotus pond, a jazz speakeasy and a hilltop above Layan. With prices, the table to ask for and the booking notes. Updated September 2026.
 seoTitle: Romantic Restaurants in Bang Tao, Phuket 2026
 seoDescription: The most romantic restaurants near Bang Tao, Cherngtalay and Laguna, Phuket: dinner on the sand, a lotus pond, a hilltop sunset and candlelight at Bisou.
 author: Bisou Phuket

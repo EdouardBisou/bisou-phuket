@@ -2495,3 +2495,6 @@ a.footer__outlet:hover strong { color: var(--peach-dark); }
 .i18n-ru { display: none; }
 html[data-menu-lang="ru"] .i18n-en { display: none; }
 html[data-menu-lang="ru"] .i18n-ru { display: inline; }
+/* Home festive block (Christmas and New Year's Eve 2026) */
+.home-festive { padding-top: clamp(4rem, 9vh, 7rem); padding-bottom: clamp(4rem, 9vh, 7rem); }
+.home-festive__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }

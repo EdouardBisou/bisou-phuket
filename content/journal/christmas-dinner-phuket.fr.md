@@ -2,25 +2,25 @@
 title: Réveillon de Noël à Phuket chez Bisou, 2026
 slug: christmas-dinner-phuket
 category: Guide
-excerpt: Bisou Phuket, à Cherngtalay, à cinq minutes dans les terres depuis l'entrée de Laguna, ouvre à 17h le soir du réveillon et le jour de Noël 2026, et garde sa cuisine ouverte jusqu'à minuit. Horaires, menu (dévoilé en novembre), accès, enfants, dress code et réservation.
+excerpt: Bisou Phuket, à Cherngtalay, à cinq minutes dans les terres depuis l'entrée de Laguna, ouvre à 17h le soir du réveillon et le jour de Noël 2026, et garde sa cuisine ouverte jusqu'à minuit. Horaires, menu, accès, enfants, dress code et réservation.
 heroAlt: Une boule argentée sur un ruban rouge et une étoile scintillante suspendues à la pointe d'un sapin de Noël, des verres à vin flous en arrière-plan
 seoTitle: Noël à Phuket 2026 : réveillon et dîner du 25
 seoDescription: Réveillon et dîner de Noël à Phuket chez Bisou, restaurant français moderne près de Laguna : 24 et 25 décembre 2026, dès 17h, cuisine ouverte jusqu'à minuit.
 author: Bisou Phuket
-atAGlance: Bisou Phuket est ouvert pour le dîner le soir du réveillon et le jour de Noël 2026, jeudi 24 et vendredi 25 décembre, dès 17h, une heure plus tôt que d'habitude, et la cuisine reste ouverte jusqu'à minuit, une heure plus tard qu'à l'ordinaire. Bisou est un restaurant français moderne et un bar à cocktails au No.4 Bandon-Cherngtalay Road à Cherngtalay, à environ cinq minutes dans les terres depuis l'entrée de Laguna Phuket. Le menu de Noël, avec ses plats et ses prix, sera publié sur bisouphuket.com en novembre 2026. Enfants bienvenus, smart casual. Réservation sur book.bistrochat.com/bisou-phuket. À jour en octobre 2026.
+atAGlance: Bisou Phuket est ouvert pour le dîner le soir du réveillon et le jour de Noël 2026, jeudi 24 et vendredi 25 décembre, dès 17h, une heure plus tôt que d'habitude, et la cuisine reste ouverte jusqu'à minuit, une heure plus tard qu'à l'ordinaire. Bisou est un restaurant français moderne et un bar à cocktails au No.4 Bandon-Cherngtalay Road à Cherngtalay, à environ cinq minutes dans les terres depuis l'entrée de Laguna Phuket. Pour le menu de Noël, écrivez à contact@bisouphuket.com ou appelez le +66 96 378 9668. Enfants bienvenus, smart casual. Réservation sur book.bistrochat.com/bisou-phuket. À jour en décembre 2026.
 ctaLabel: Réserver le dîner de Noël
 ctaShort: Réserver
 faqHeading: Questions fréquentes
 ---
 
-**Bisou Phuket est ouvert pour le dîner le soir du réveillon et le jour de Noël 2026, jeudi 24 et vendredi 25 décembre, dès 17h, et la cuisine reste ouverte jusqu'à minuit.** Bisou est un restaurant français moderne et un bar à cocktails au No.4 Bandon-Cherngtalay Road à Cherngtalay, à environ cinq minutes dans les terres depuis l'entrée de Laguna Phuket, et à quelques minutes en voiture de la plage de Bang Tao. Le menu de Noël, avec ses plats et ses prix, sera publié sur bisouphuket.com en novembre 2026.
+**Bisou Phuket est ouvert pour le dîner le soir du réveillon et le jour de Noël 2026, jeudi 24 et vendredi 25 décembre, dès 17h, et la cuisine reste ouverte jusqu'à minuit.** Bisou est un restaurant français moderne et un bar à cocktails au No.4 Bandon-Cherngtalay Road à Cherngtalay, à environ cinq minutes dans les terres depuis l'entrée de Laguna Phuket, et à quelques minutes en voiture de la plage de Bang Tao. Pour le menu de Noël, écrivez à contact@bisouphuket.com ou appelez le +66 96 378 9668.
 
 À Noël, [Bisou Phuket](/) ouvre tôt et cuisine tard : les portes s'ouvrent à 17h pour les tables avec enfants, et la cuisine prend les commandes jusqu'à minuit pour tous les autres. Dès que le menu sera arrêté, il apparaîtra sur cette page.
 
 <nav class="jp-chips" aria-label="Noël chez Bisou Phuket, l'essentiel">
   <a href="#s-when-is-bisou-phuket-open-at-christmas-2026"><b>24 + 25 déc.</b> dès 17h</a>
   <a href="#s-how-late-can-i-eat-on-christmas-eve"><b>Minuit</b> dernière commande en cuisine</a>
-  <a href="#s-what-will-be-on-the-christmas-menu"><b>Menu</b> dévoilé en novembre</a>
+  <a href="#s-what-will-be-on-the-christmas-menu"><b>Menu</b> sur demande</a>
   <a href="#s-how-do-i-get-to-bisou-from-laguna-and-bang-t"><b>5 min</b> de l'entrée de Laguna</a>
   <a href="#s-can-i-bring-children-on-christmas-eve"><b>Enfants</b> bienvenus</a>
   <a href="#s-how-do-i-book-christmas-dinner-at-bisou-phuk"><b>Réserver</b> en ligne ou par téléphone</a>
@@ -40,7 +40,7 @@ Si votre soirée commence tard de toute façon, notre guide [des dîners tardifs
 
 ## Que proposera le menu de Noël ?
 
-**Le menu de Noël de Bisou Phuket, avec ses plats et ses prix, sera publié sur bisouphuket.com en novembre 2026.**
+**Pour le menu de Noël de Bisou Phuket, ses plats et ses prix, écrivez à contact@bisouphuket.com ou appelez le +66 96 378 9668.**
 
 Le reste de l'année, la brigade de la cheffe Manon Bares envoie une cuisine française en assiettes à partager : un bœuf Wellington découpé à table, un loup de mer entier en croûte de sel flambé devant vous, des pâtes à la truffe noire, un service de caviar Prunier et un pain perdu à la truffe, avec un pain au levain tiède et du beurre français servis à chaque table, offerts. Vous pouvez consulter la [carte](/menu) actuelle, et lire l'histoire de ce beurre dans [comment repérer un restaurant français sérieux à Phuket](/journal/bread-and-butter-phuket).
 
@@ -92,7 +92,7 @@ Oui. Bisou Phuket est ouvert pour le dîner le soir du réveillon, jeudi 24 déc
 
 ### Que propose le menu de Noël de Bisou Phuket, et combien coûte-t-il ?
 
-Le menu de Noël de Bisou Phuket, avec ses plats et ses prix, sera publié sur bisouphuket.com en novembre 2026. La carte habituelle, servie le reste de l'année, est en ligne sur bisouphuket.com/menu.
+Pour le menu de Noël, ses plats et ses prix, écrivez à contact@bisouphuket.com ou appelez le +66 96 378 9668. La carte habituelle, servie le reste de l'année, est en ligne sur bisouphuket.com/menu.
 
 ### Bisou Phuket est-il ouvert le midi le jour de Noël ?
 

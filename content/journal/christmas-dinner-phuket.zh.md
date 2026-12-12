@@ -2,25 +2,25 @@
 title: 普吉岛平安夜与圣诞晚餐 2026：Bisou Phuket
 slug: christmas-dinner-phuket
 category: 指南
-excerpt: Bisou Phuket 位于 Cherngtalay，从 Laguna 大门向内陆约 5 分钟车程，2026 年平安夜与圣诞节下午 5 点开门，厨房接单至午夜。营业时间、菜单（11 月公布）、交通、儿童、着装要求与预订方式。
+excerpt: Bisou Phuket 位于 Cherngtalay，从 Laguna 大门向内陆约 5 分钟车程，2026 年平安夜与圣诞节下午 5 点开门，厨房接单至午夜。营业时间、菜单、交通、儿童、着装要求与预订方式。
 heroAlt: 一颗系着红丝带的银色圣诞球和一颗闪亮的星星，挂在圣诞树的树梢，背后是虚化的酒杯
 seoTitle: 普吉岛圣诞晚餐 2026：平安夜与圣诞节
 seoDescription: 在普吉岛 Bisou 吃平安夜晚餐与圣诞大餐：Laguna 附近的现代法式餐厅，2026 年 12 月 24 日与 25 日，下午 5 点起营业，厨房接单至午夜。
 author: Bisou Phuket
-atAGlance: Bisou Phuket 在 2026 年平安夜与圣诞节，即 12 月 24 日（星期四）与 12 月 25 日（星期五），供应晚餐，下午 5:00 开门，比平常早一小时；厨房接单至午夜，比平常晚一小时。Bisou 是一家现代法式餐厅与鸡尾酒吧，位于 Cherngtalay 的 No.4 Bandon-Cherngtalay Road，从 Laguna Phuket 大门向内陆约 5 分钟车程。圣诞菜单的菜品与价格将于 2026 年 11 月在 bisouphuket.com 公布。欢迎儿童，着装时尚休闲。预订请访问 book.bistrochat.com/bisou-phuket。信息更新于 2026 年 10 月。
+atAGlance: Bisou Phuket 在 2026 年平安夜与圣诞节，即 12 月 24 日（星期四）与 12 月 25 日（星期五），供应晚餐，下午 5:00 开门，比平常早一小时；厨房接单至午夜，比平常晚一小时。Bisou 是一家现代法式餐厅与鸡尾酒吧，位于 Cherngtalay 的 No.4 Bandon-Cherngtalay Road，从 Laguna Phuket 大门向内陆约 5 分钟车程。如需了解圣诞菜单，请发邮件至 contact@bisouphuket.com 或致电 +66 96 378 9668。欢迎儿童，着装时尚休闲。预订请访问 book.bistrochat.com/bisou-phuket。信息更新于 2026 年 12 月。
 ctaLabel: 预订圣诞晚餐
 ctaShort: 预订
 faqHeading: 常见问题
 ---
 
-**Bisou Phuket 在 2026 年平安夜与圣诞节，即 12 月 24 日（星期四）与 12 月 25 日（星期五），供应晚餐，下午 5:00 开门，厨房接单至午夜。** Bisou 是一家现代法式餐厅与鸡尾酒吧，位于 Cherngtalay 的 No.4 Bandon-Cherngtalay Road，从 Laguna Phuket 大门向内陆约 5 分钟车程，距 Bang Tao 海滩也只有一小段车程。圣诞菜单的菜品与价格将于 2026 年 11 月在 bisouphuket.com 公布。
+**Bisou Phuket 在 2026 年平安夜与圣诞节，即 12 月 24 日（星期四）与 12 月 25 日（星期五），供应晚餐，下午 5:00 开门，厨房接单至午夜。** Bisou 是一家现代法式餐厅与鸡尾酒吧，位于 Cherngtalay 的 No.4 Bandon-Cherngtalay Road，从 Laguna Phuket 大门向内陆约 5 分钟车程，距 Bang Tao 海滩也只有一小段车程。如需了解圣诞菜单，请发邮件至 contact@bisouphuket.com 或致电 +66 96 378 9668。
 
 [Bisou Phuket](/) 的圣诞，大门开得早，厨房关得晚：5 点开门，留给带孩子的餐桌；厨房接单到午夜，留给其余所有人。菜单一旦确定，就会公布在这一页上。
 
 <nav class="jp-chips" aria-label="Bisou Phuket 的圣诞，快速要点">
   <a href="#s-when-is-bisou-phuket-open-at-christmas-2026"><b>12 月 24 + 25 日</b> 下午 5 点起</a>
   <a href="#s-how-late-can-i-eat-on-christmas-eve"><b>至午夜</b> 厨房持续接单</a>
-  <a href="#s-what-will-be-on-the-christmas-menu"><b>菜单</b> 11 月公布</a>
+  <a href="#s-what-will-be-on-the-christmas-menu"><b>菜单</b> 欢迎咨询</a>
   <a href="#s-how-do-i-get-to-bisou-from-laguna-and-bang-t"><b>5 分钟</b> 车程，从 Laguna 大门出发</a>
   <a href="#s-can-i-bring-children-on-christmas-eve"><b>儿童</b> 欢迎同行</a>
   <a href="#s-how-do-i-book-christmas-dinner-at-bisou-phuk"><b>预订</b> 在线或致电</a>
@@ -40,7 +40,7 @@ faqHeading: 常见问题
 
 ## 圣诞菜单上会有什么？
 
-**Bisou Phuket 圣诞菜单的菜品与价格，将于 2026 年 11 月在 bisouphuket.com 公布。**
+**如需了解 Bisou Phuket 圣诞菜单的菜品与价格，请发邮件至 contact@bisouphuket.com 或致电 +66 96 378 9668。**
 
 一年中其余的时候，厨师长 Manon Bares 的厨房做的是为分享而摆盘的法式料理：桌边现切的惠灵顿牛排、在你面前火焰呈现的整条盐焗海鲈鱼、黑松露意面、Prunier 鱼子酱，以及松露法式吐司；每一桌还会免费奉上温热的酸种面包与法国黄油。你可以查看当前的[菜单](/menu)，黄油背后的故事则写在[如何在普吉岛认出一家真正用心的法式餐厅](/journal/bread-and-butter-phuket)里。
 
@@ -92,7 +92,7 @@ faqHeading: 常见问题
 
 ### Bisou Phuket 的圣诞菜单有什么，价格多少？
 
-Bisou Phuket 圣诞菜单的菜品与价格，将于 2026 年 11 月在 bisouphuket.com 公布。一年中其余时候供应的常规菜单，见 bisouphuket.com/menu。
+如需了解圣诞菜单的菜品与价格，请发邮件至 contact@bisouphuket.com 或致电 +66 96 378 9668。一年中其余时候供应的常规菜单，见 bisouphuket.com/menu。
 
 ### Bisou Phuket 圣诞节供应午餐吗？
 

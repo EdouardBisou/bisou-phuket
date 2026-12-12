@@ -63,7 +63,13 @@
     "Wedding receptions, corporate dinners, birthdays, full venue buyouts. Contact us with your group size and date and we will propose a format.": "Réceptions de mariage, dîners d'entreprise, anniversaires, privatisations complètes. Contactez-nous avec la taille de votre groupe et la date, et nous vous proposerons un format.",
     "Open nightly from 6:00 PM. The last food order is around 11 PM and the cocktail bar runs to midnight.": "Ouvert tous les soirs à partir de 18h00. Dernière commande en cuisine vers 23h, et le bar à cocktails reste ouvert jusqu'à minuit.",
     "Reserve online with the <a href=\"{{reservation_url}}\" target=\"_blank\" rel=\"noreferrer\">booking button</a>, or call <a href=\"tel:{{phone_tel}}\">{{phone}}</a>. Booking is recommended, and walk-ins are welcome when there is room.": "Réservez en ligne via le <a href=\"{{reservation_url}}\" target=\"_blank\" rel=\"noreferrer\">bouton de réservation</a>, ou appelez le <a href=\"tel:{{phone_tel}}\">{{phone}}</a>. La réservation est recommandée, et les clients sans réservation sont les bienvenus lorsqu'il reste de la place.",
-    "<p>Open nightly<br/>6:00 PM to midnight<br/><em>last food order around 11 PM</em></p>": "<p>Ouvert tous les soirs<br/>18h00 à minuit<br/><em>dernière commande en cuisine vers 23h</em></p>"
+    "<p>Open nightly<br/>6:00 PM to midnight<br/><em>last food order around 11 PM</em></p>": "<p>Ouvert tous les soirs<br/>18h00 à minuit<br/><em>dernière commande en cuisine vers 23h</em></p>",
+    "Christmas &amp; New Year's Eve 2026</span>": "Noël &amp; réveillon du 31, 2026</span>",
+    "Open from <em>5 PM</em>, kitchen until midnight": "Dès <em>17h</em>, cuisine jusqu’à minuit",
+    "24, 25 and 31 December, an hour earlier and an hour later than any other night.": "Les 24, 25 et 31 décembre, une heure plus tôt et une heure plus tard que les autres soirs.",
+    "<span>Christmas dinner in Phuket</span>": "<span>Dîner de Noël à Phuket</span>",
+    "<span>New Year's Eve dinner in Phuket</span>": "<span>Réveillon du 31 à Phuket</span>",
+    "home-festive__xmas\" href=\"/journal/christmas-dinner-phuket\"": "home-festive__xmas\" href=\"/fr/journal/christmas-dinner-phuket\""
   },
   "ru": {
     "<title>Bisou Phuket · Modern French Restaurant in Cherngtalay</title>": "<title>Bisou Phuket · Современный французский ресторан в Cherngtalay</title>",
@@ -129,7 +135,13 @@
     "Wedding receptions, corporate dinners, birthdays, full venue buyouts. Contact us with your group size and date and we will propose a format.": "Свадебные приёмы, корпоративные ужины, дни рождения, полная аренда заведения. Напишите нам, сколько будет гостей и на какую дату, и мы предложим формат.",
     "Open nightly from 6:00 PM. The last food order is around 11 PM and the cocktail bar runs to midnight.": "Открыто каждый вечер с 18:00. Последний заказ кухни около 23:00, коктейльный бар работает до полуночи.",
     "Reserve online with the <a href=\"{{reservation_url}}\" target=\"_blank\" rel=\"noreferrer\">booking button</a>, or call <a href=\"tel:{{phone_tel}}\">{{phone}}</a>. Booking is recommended, and walk-ins are welcome when there is room.": "Забронируйте онлайн через <a href=\"{{reservation_url}}\" target=\"_blank\" rel=\"noreferrer\">кнопку бронирования</a> или позвоните по номеру <a href=\"tel:{{phone_tel}}\">{{phone}}</a>. Бронирование рекомендуется, а гостей без брони мы рады принять при наличии свободных мест.",
-    "<p>Open nightly<br/>6:00 PM to midnight<br/><em>last food order around 11 PM</em></p>": "<p>Каждый вечер<br/>с 18:00 до полуночи<br/><em>последний заказ кухни около 23:00</em></p>"
+    "<p>Open nightly<br/>6:00 PM to midnight<br/><em>last food order around 11 PM</em></p>": "<p>Каждый вечер<br/>с 18:00 до полуночи<br/><em>последний заказ кухни около 23:00</em></p>",
+    "Christmas &amp; New Year's Eve 2026</span>": "Рождество и Новый год 2026</span>",
+    "Open from <em>5 PM</em>, kitchen until midnight": "С <em>17:00</em>, кухня до полуночи",
+    "24, 25 and 31 December, an hour earlier and an hour later than any other night.": "24, 25 и 31 декабря: открываемся на час раньше и принимаем заказы на час дольше обычного.",
+    "<span>Christmas dinner in Phuket</span>": "<span>Рождественский ужин на Пхукете</span>",
+    "<span>New Year's Eve dinner in Phuket</span>": "<span>Новогодний ужин на Пхукете</span>",
+    "home-festive__xmas\" href=\"/journal/christmas-dinner-phuket\"": "home-festive__xmas\" href=\"/ru/journal/christmas-dinner-phuket\""
   },
   "zh": {
     "<title>Bisou Phuket · Modern French Restaurant in Cherngtalay</title>": "<title>Bisou Phuket · 位于 Cherngtalay 的现代法式餐厅</title>",
@@ -195,7 +207,13 @@
     "Wedding receptions, corporate dinners, birthdays, full venue buyouts. Contact us with your group size and date and we will propose a format.": "婚宴、企业晚宴、生日庆典、整场包场。请告知我们人数与日期，我们会为您提出合适的方案。",
     "Open nightly from 6:00 PM. The last food order is around 11 PM and the cocktail bar runs to midnight.": "每晚 18:00 起营业。厨房最后点餐约在晚上 11 点，鸡尾酒吧营业至午夜。",
     "Reserve online with the <a href=\"{{reservation_url}}\" target=\"_blank\" rel=\"noreferrer\">booking button</a>, or call <a href=\"tel:{{phone_tel}}\">{{phone}}</a>. Booking is recommended, and walk-ins are welcome when there is room.": "可通过<a href=\"{{reservation_url}}\" target=\"_blank\" rel=\"noreferrer\">预订按钮</a>在线预订，或致电 <a href=\"tel:{{phone_tel}}\">{{phone}}</a>。建议预订，若仍有空位，也欢迎未预订的客人光临。",
-    "<p>Open nightly<br/>6:00 PM to midnight<br/><em>last food order around 11 PM</em></p>": "<p>每晚营业<br/>下午 6:00 至午夜 12:00<br/><em>厨房最后点餐约晚 11 点</em></p>"
+    "<p>Open nightly<br/>6:00 PM to midnight<br/><em>last food order around 11 PM</em></p>": "<p>每晚营业<br/>下午 6:00 至午夜 12:00<br/><em>厨房最后点餐约晚 11 点</em></p>",
+    "Christmas &amp; New Year's Eve 2026</span>": "2026 圣诞与跨年</span>",
+    "Open from <em>5 PM</em>, kitchen until midnight": "<em>下午 5 点</em>开门，厨房接单至午夜",
+    "24, 25 and 31 December, an hour earlier and an hour later than any other night.": "12 月 24、25 与 31 日：比平常早一小时开门，晚一小时收单。",
+    "<span>Christmas dinner in Phuket</span>": "<span>普吉岛圣诞晚餐</span>",
+    "<span>New Year's Eve dinner in Phuket</span>": "<span>普吉岛跨年晚餐</span>",
+    "home-festive__xmas\" href=\"/journal/christmas-dinner-phuket\"": "home-festive__xmas\" href=\"/zh/journal/christmas-dinner-phuket\""
   },
   "th": {
     "<title>Bisou Phuket · Modern French Restaurant in Cherngtalay</title>": "<title>Bisou Phuket · ร้านอาหารฝรั่งเศสสมัยใหม่ในเชิงทะเล</title>",
@@ -261,6 +279,12 @@
     "Wedding receptions, corporate dinners, birthdays, full venue buyouts. Contact us with your group size and date and we will propose a format.": "งานเลี้ยงแต่งงาน ดินเนอร์องค์กร งานวันเกิด หรือเหมาทั้งร้าน แจ้งจำนวนผู้ร่วมงานและวันที่ แล้วเราจะเสนอรูปแบบที่เหมาะสม",
     "Open nightly from 6:00 PM. The last food order is around 11 PM and the cocktail bar runs to midnight.": "เปิดทุกคืนตั้งแต่ 18:00 น. สั่งอาหารครั้งสุดท้ายราว 23:00 น. และค็อกเทลบาร์เปิดถึงเที่ยงคืน",
     "Reserve online with the <a href=\"{{reservation_url}}\" target=\"_blank\" rel=\"noreferrer\">booking button</a>, or call <a href=\"tel:{{phone_tel}}\">{{phone}}</a>. Booking is recommended, and walk-ins are welcome when there is room.": "จองออนไลน์ได้ที่<a href=\"{{reservation_url}}\" target=\"_blank\" rel=\"noreferrer\">ปุ่มจองโต๊ะ</a> หรือโทร <a href=\"tel:{{phone_tel}}\">{{phone}}</a> แนะนำให้จองโต๊ะ และยินดีต้อนรับลูกค้าที่ไม่ได้จองเมื่อยังมีที่ว่าง",
-    "<p>Open nightly<br/>6:00 PM to midnight<br/><em>last food order around 11 PM</em></p>": "<p>เปิดทุกคืน<br/>18:00 น. ถึงเที่ยงคืน<br/><em>สั่งอาหารครั้งสุดท้ายราว 23:00 น.</em></p>"
+    "<p>Open nightly<br/>6:00 PM to midnight<br/><em>last food order around 11 PM</em></p>": "<p>เปิดทุกคืน<br/>18:00 น. ถึงเที่ยงคืน<br/><em>สั่งอาหารครั้งสุดท้ายราว 23:00 น.</em></p>",
+    "Christmas &amp; New Year's Eve 2026</span>": "คริสต์มาสและส่งท้ายปี 2026</span>",
+    "Open from <em>5 PM</em>, kitchen until midnight": "เปิดตั้งแต่ <em>17:00 น.</em> ครัวถึงเที่ยงคืน",
+    "24, 25 and 31 December, an hour earlier and an hour later than any other night.": "24, 25 และ 31 ธันวาคม เปิดเร็วขึ้นหนึ่งชั่วโมง และรับออเดอร์ช้าลงหนึ่งชั่วโมง",
+    "<span>Christmas dinner in Phuket</span>": "<span>ดินเนอร์คริสต์มาสในภูเก็ต</span>",
+    "<span>New Year's Eve dinner in Phuket</span>": "<span>ดินเนอร์ส่งท้ายปีในภูเก็ต</span>",
+    "home-festive__xmas\" href=\"/journal/christmas-dinner-phuket\"": "home-festive__xmas\" href=\"/th/journal/christmas-dinner-phuket\""
   }
 }

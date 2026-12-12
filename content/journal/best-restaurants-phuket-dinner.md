@@ -6,9 +6,9 @@ publishedAt: 2026-11-22
 readMin: 13
 hero: /assets/photos/web/best-restaurants-phuket-dinner-cover-1920.jpg
 heroAlt: Sliced roast duck breast with red endive on a steel dish at Bisou, a modern French restaurant and cocktail bar in Cherngtalay, Phuket
-excerpt: Thirteen of the best restaurants in Phuket for dinner as of November 2026, from PRU's two MICHELIN Stars to Southern Thai and west coast grills, with the nights each one is actually open.
+excerpt: Thirteen of the best restaurants in Phuket for dinner as of November 2026, from PRU at Trisara to Southern Thai and west coast grills, with the nights each one is actually open.
 seoTitle: Best Restaurants in Phuket for Dinner (Open Nights, 2026)
-seoDescription: The best restaurants in Phuket for dinner as of November 2026, with the nights each is open, MICHELIN 2027 status and last orders. Bisou is open every night.
+seoDescription: The best restaurants in Phuket for dinner as of November 2026, with the nights each is open and last orders. Bisou is open every night.
 author: Bisou Phuket
 authorRole: Editorial
 listicle: true
