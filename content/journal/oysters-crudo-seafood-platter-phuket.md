@@ -61,7 +61,7 @@ Two names dominate the island's menus. Fine de Claire are finished in shallow cl
 
 ## The crudo bar at Bisou
 
-[Bisou](/) is a modern French restaurant and cocktail bar at No.4 Bandon-Cherngtalay Road, a short drive from Laguna, Boat Avenue and Bang Tao Beach, and the crudo section is a proper part of the menu rather than an afterthought. It opens with two oysters, the Fine de Claire N4 at 90 THB and a green kiss with apple and cucumber at 110, and runs through bluefin tuna tartare with otoro, yuzu and avocado at 790, a Hokkaido scallop with coconut and cucumber at 590, a madai ceviche with togarashi and spicy oil at 790, and a crab roll on French toast with beurre blanc at 390. Caviar can be added to most of them for 390.
+[Bisou](/) is a modern French restaurant and cocktail bar at No.4 Bandon-Cherngtalay Road, a short drive from Laguna, Boat Avenue and Bang Tao Beach, and the crudo section is a proper part of the menu rather than an afterthought. It opens with two oysters, the Fine de Claire N4 at 90 THB and a green kiss with apple and cucumber at 110, and runs through bluefin tuna tartare with otoro, yuzu and avocado at 790, a Hokkaido scallop with coconut and cucumber at 590, a madai ceviche with togarashi and spicy oil at 790, and a crab roll on French toast with beurre blanc at 490. Caviar can be added to either oyster for 390, or to the crab roll (10g) for 990.
 
 The centrepiece is the Bisou seafood platter at 1,990, built on ice to share across the table, with 15g of caviar available on top for 1,490. For a full caviar service, Prunier 30g with French toast, onion dip and crème fraîche is 2,990. Everything here is plated to share, which is the point of the room: a crudo platter, a bottle from the cellar, then a beef Wellington carved at the table. Dinner is served nightly from 6 PM and the cocktail bar runs to midnight. See the [full menu](/menu), or our guide to [the best French restaurants in Phuket](/journal/best-french-restaurants-phuket).
 
@@ -84,12 +84,12 @@ Because the grade and the brand differ, not just the restaurant. French oysters 
 
 ### Where can I get a seafood platter near Bang Tao?
 
-Bisou in Cherngtalay serves a seafood platter at 1,590 THB, built on ice to share, with 15g of caviar available for an additional 1,490. La Marée on Lagoon Road serves shrimp platters on ice at 590 THB for half a kilo and 990 for a kilo. Note that the Seafood Market at Angsana Laguna now trades as Baan Talay and serves its seafood cooked rather than raw.
+Bisou in Cherngtalay serves a seafood platter at 1,990 THB, built on ice to share, with 15g of caviar available for an additional 1,490. La Marée on Lagoon Road serves shrimp platters on ice at 590 THB for half a kilo and 990 for a kilo. Note that the Seafood Market at Angsana Laguna now trades as Baan Talay and serves its seafood cooked rather than raw.
 
 ### Has anything closed recently?
 
 Yes, and it matters if you are following an older list. The Oyster Bar x Café del Mar at Kamala is permanently closed, Palm Seaside became KALIDO and has operated as a private events venue since December 2025, and The Siam Supper Club on Lagoon Road is closed. The Seafood Market at Angsana Laguna is now Baan Talay, with a cooked Thai seafood menu.
 
-### Where can I eat caviar in Phuket?
+### Which oyster and seafood addresses near Bang Tao also serve caviar?
 
-Bisou in Cherngtalay serves Prunier caviar, 30g with French toast, onion dip and crème fraîche at 2,990 THB, and adds 15g to its seafood platter for 1,490. La Crique at Trisara serves Kaviari Kristal at 4,900 THB for 30g, and Catch Beach Club carries a caviar section on its Bang Tao menu.
+Bisou in Cherngtalay serves Prunier caviar, 30g with French toast, onion dip and crème fraîche at 2,990 THB, and adds 15g to its seafood platter for 1,490. Every option is set out in [caviar in Phuket](/journal/caviar-phuket). La Crique at Trisara serves Kaviari Kristal at 4,900 THB for 30g, and Catch Beach Club carries a caviar section on its Bang Tao menu.
