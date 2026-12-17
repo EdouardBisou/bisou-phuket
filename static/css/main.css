@@ -2496,5 +2496,183 @@ a.footer__outlet:hover strong { color: var(--peach-dark); }
 html[data-menu-lang="ru"] .i18n-en { display: none; }
 html[data-menu-lang="ru"] .i18n-ru { display: inline; }
 /* Home festive block (Christmas and New Year's Eve 2026) */
-.home-festive { padding-top: clamp(4rem, 9vh, 7rem); padding-bottom: clamp(4rem, 9vh, 7rem); }
-.home-festive__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+/* ----------  FESTIVE 2026 HOME SECTION (lace menu card)  ---------- */
+.home-festive {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 12vh, 9rem) var(--gutter);
+  background:
+    radial-gradient(120% 80% at 80% 50%, #7a1626 0%, #5a0d1a 45%, #3a0710 100%);
+  color: var(--cream);
+}
+.home-festive__glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,232,190,.55), transparent 60%),
+    radial-gradient(1px 1px at 28% 72%, rgba(255,232,190,.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 34%, rgba(255,232,190,.35), transparent 60%),
+    radial-gradient(1px 1px at 8% 88%, rgba(255,232,190,.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 36% 8%, rgba(255,232,190,.4), transparent 60%),
+    radial-gradient(1px 1px at 58% 92%, rgba(255,232,190,.35), transparent 60%),
+    radial-gradient(1px 1px at 92% 10%, rgba(255,232,190,.4), transparent 60%);
+}
+.home-festive__grid {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: center;
+}
+.home-festive__eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.4em; text-transform: uppercase;
+  color: #E9C98B;
+  margin-bottom: 1.4rem;
+}
+.home-festive__h {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.8rem;
+  color: var(--cream);
+}
+.home-festive__h em { font-style: italic; color: #E9C98B; }
+.home-festive__facts {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  letter-spacing: 0.04em;
+  margin: 0 0 1.6rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(233, 201, 139, 0.35);
+  border-bottom: 1px solid rgba(233, 201, 139, 0.35);
+}
+.home-festive__dot { color: #E9C98B; font-size: 0.7em; }
+.home-festive__price {
+  flex-basis: 100%;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  color: #E9C98B;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+.home-festive__price sup { font-size: 0.5em; vertical-align: super; }
+.home-festive__price small { font-size: 0.5em; color: rgba(255,248,239,.7); letter-spacing: .06em; margin-left: .3em; }
+.home-festive__lede {
+  font-family: var(--font-sans); font-weight: 300;
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.75;
+  color: rgba(255, 248, 239, 0.82);
+  max-width: 520px;
+  margin: 0 0 2.4rem;
+}
+.home-festive__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.home-festive .btn--gilt.home-festive__book {
+  background: var(--cream); color: #5a0d1a; border-color: var(--cream);
+}
+.home-festive .btn--gilt.home-festive__book:hover { background: #E9C98B; border-color: #E9C98B; color: #3a0710; }
+.home-festive__links {
+  margin: 1.6rem 0 0;
+  font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.08em;
+  display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem;
+  color: rgba(255, 248, 239, 0.5);
+}
+.home-festive__links a {
+  color: rgba(255, 248, 239, 0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(233, 201, 139, 0.45);
+  padding-bottom: 2px;
+  transition: color .3s, border-color .3s;
+}
+.home-festive__links a:hover { color: #E9C98B; border-color: #E9C98B; }
+
+/* The card: cream paper inside a lace border */
+.festive-card {
+  position: relative;
+  padding: clamp(22px, 3.2vw, 34px);
+  transform: rotate(1.2deg);
+  filter: drop-shadow(0 30px 50px rgba(20, 0, 5, 0.45)) drop-shadow(0 6px 12px rgba(20, 0, 5, 0.3));
+  transition: transform 1s var(--ease-luxe);
+}
+.festive-card:hover { transform: rotate(0deg) translateY(-4px); }
+.festive-card__lace {
+  position: absolute; inset: 0;
+  background-color: #F6EEDC;
+  background-image:
+    radial-gradient(circle at center, rgba(160, 130, 90, 0.38) 1.2px, transparent 1.9px),
+    radial-gradient(circle at center, rgba(160, 130, 90, 0.22) 3.4px, transparent 4.2px);
+  background-size: 7px 7px, 22px 22px;
+  background-position: 0 0, 11px 11px;
+  /* scalloped outer edge */
+  -webkit-mask:
+    radial-gradient(9px at 50% 9px, #000 98%, transparent) 0 0 / 22px 100% repeat-x,
+    radial-gradient(9px at 50% calc(100% - 9px), #000 98%, transparent) 0 0 / 22px 100% repeat-x,
+    radial-gradient(9px at 9px 50%, #000 98%, transparent) 0 0 / 100% 22px repeat-y,
+    radial-gradient(9px at calc(100% - 9px) 50%, #000 98%, transparent) 0 0 / 100% 22px repeat-y,
+    linear-gradient(#000 0 0) 9px 9px / calc(100% - 18px) calc(100% - 18px) no-repeat;
+          mask:
+    radial-gradient(9px at 50% 9px, #000 98%, transparent) 0 0 / 22px 100% repeat-x,
+    radial-gradient(9px at 50% calc(100% - 9px), #000 98%, transparent) 0 0 / 22px 100% repeat-x,
+    radial-gradient(9px at 9px 50%, #000 98%, transparent) 0 0 / 100% 22px repeat-y,
+    radial-gradient(9px at calc(100% - 9px) 50%, #000 98%, transparent) 0 0 / 100% 22px repeat-y,
+    linear-gradient(#000 0 0) 9px 9px / calc(100% - 18px) calc(100% - 18px) no-repeat;
+}
+.festive-card__lace::after {
+  content: ""; position: absolute;
+  inset: calc(clamp(22px, 3.2vw, 34px) - 9px);
+  border: 2px dotted rgba(160, 130, 90, 0.55);
+  border-radius: 4px;
+}
+.festive-card__paper {
+  position: relative;
+  background: linear-gradient(180deg, #FBF5E8 0%, #F6EDDA 100%);
+  box-shadow: inset 0 0 0 1px rgba(160, 130, 90, 0.25), inset 0 0 40px rgba(200, 170, 120, 0.18);
+  padding: clamp(2rem, 4vw, 2.8rem) clamp(1.2rem, 3vw, 2.2rem) clamp(2.2rem, 4vw, 3rem);
+  text-align: center;
+  color: #2a1a14;
+}
+.festive-card__logo { display: block; width: 46%; max-width: 170px; height: auto; margin: 0 auto 1.1rem; }
+.festive-card__title,
+.festive-card__sub {
+  font-family: var(--font-sans); font-weight: 600;
+  color: #8E1B22;
+  margin: 0;
+  line-height: 1.35;
+}
+.festive-card__title { font-size: 1.02rem; }
+.festive-card__sub { font-size: 1.02rem; margin-bottom: 1.4rem; }
+.festive-card__course h3 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 1.02rem; letter-spacing: 0.02em; text-transform: uppercase;
+  color: #A2443E;
+  margin: 0.7rem 0 0.1rem;
+}
+.festive-card__course p {
+  font-family: var(--font-display);
+  font-size: 1rem; line-height: 1.45;
+  color: #2a1a14;
+  margin: 0.1rem 0;
+}
+.festive-card__sep {
+  display: block;
+  margin: 0.8rem auto 0.1rem;
+  color: #A2443E; opacity: 0.6;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .home-festive__grid { grid-template-columns: minmax(0, 1fr); }
+  .home-festive__intro { text-align: center; }
+  .home-festive__facts, .home-festive__actions, .home-festive__links { justify-content: center; }
+  .home-festive__lede { margin-left: auto; margin-right: auto; }
+  .festive-card, .festive-card:hover { max-width: 440px; width: 100%; margin: 0 auto; transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-card, .festive-card:hover { transform: none; transition: none; }
+}

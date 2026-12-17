@@ -377,15 +377,58 @@
     </section>
 
     <!-- =========  FESTIVE 2026 (removed from 1 Jan 2027)  ========= -->
-    <section class="home-private-cta home-festive" data-reveal>
-      <div class="home-private-cta__inner">
-        <span class="home-private-cta__eyebrow">Christmas &amp; New Year's Eve 2026</span>
-        <h2 class="home-private-cta__h">Open from <em>5 PM</em>, kitchen until midnight</h2>
-        <p class="home-private-cta__lede">24, 25 and 31 December, an hour earlier and an hour later than any other night.</p>
-        <div class="home-festive__actions">
-          <a class="btn btn--xl home-private-cta__btn home-festive__xmas" href="/journal/christmas-dinner-phuket"><span>Christmas dinner in Phuket</span></a>
-          <a class="btn btn--xl home-private-cta__btn" href="/journal/new-years-eve-dinner-phuket"><span>New Year's Eve dinner in Phuket</span></a>
+    <section class="home-festive" id="festive-menu" aria-labelledby="festive-h">
+      <div class="home-festive__glow" aria-hidden="true"></div>
+      <div class="home-festive__grid">
+        <div class="home-festive__intro" data-reveal>
+          <span class="home-festive__eyebrow">Christmas &amp; New Year's Eve 2026</span>
+          <h2 class="home-festive__h" id="festive-h">The <em>festive</em> sharing menu</h2>
+          <p class="home-festive__facts"><span>4 courses</span><span class="home-festive__dot" aria-hidden="true">&#10022;</span><span>12 plates</span><strong class="home-festive__price">THB 3,990<sup>++</sup> <small>per person</small></strong></p>
+          <p class="home-festive__lede">Twelve plates passed around the table, from a first kiss of truffle French toast and oysters to a beef Wellington with foie gras, and strawberries to close. On 24, 25 and 31 December we open at 5 PM and the kitchen stays open until midnight.</p>
+          <div class="home-festive__actions">
+            <a class="btn btn--xl btn--gilt home-festive__book" href="https://book.bistrochat.com/bisou-phuket" target="_blank" rel="noreferrer"><span>Book your table</span></a>
+          </div>
+          <p class="home-festive__links"><a href="/journal/christmas-dinner-phuket">Christmas dinner in Phuket</a><span aria-hidden="true">&middot;</span><a href="/journal/new-years-eve-dinner-phuket">New Year's Eve in Phuket</a></p>
         </div>
+
+        <article class="festive-card" data-reveal aria-label="Bisou Phuket festive sharing menu">
+          <div class="festive-card__lace" aria-hidden="true"></div>
+          <div class="festive-card__paper">
+            <img class="festive-card__logo" src="assets/bisou-wordmark.png" alt="Bisou" width="3422" height="1373" loading="lazy" decoding="async" />
+            <p class="festive-card__title">festive sharing menu</p>
+            <p class="festive-card__sub">4 courses | 12 plates<br />3990 ++ pp</p>
+
+            <div class="festive-card__course">
+              <h3>First Kiss</h3>
+              <p>truffle french toast</p>
+              <p>oyster baby boudeuse - yuzu</p>
+              <p>sea bream tartelette</p>
+              <p>pan-scallop - foie gras - truffle</p>
+            </div>
+            <span class="festive-card__sep" aria-hidden="true">&#10086;</span>
+            <div class="festive-card__course">
+              <h3>Blue Swimmer Crab Roll</h3>
+              <p>french toast - beurre blanc</p>
+              <h3>Foie Gras Terrine</h3>
+              <p>chutney - french toast</p>
+            </div>
+            <span class="festive-card__sep" aria-hidden="true">&#10086;</span>
+            <div class="festive-card__course">
+              <h3>Grouper Fish &amp; Beetroot</h3>
+              <p>champagne caviar - beurre blanc</p>
+              <h3>Beef Wellington</h3>
+              <p>foie gras - mushroom duxelles</p>
+              <h3>French Green Beans</h3>
+              <h3>Pomme Dauphine</h3>
+            </div>
+            <span class="festive-card__sep" aria-hidden="true">&#10086;</span>
+            <div class="festive-card__course">
+              <h3>Strawberry</h3>
+              <p>palet breton - sorbet</p>
+              <h3>Macarons</h3>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
     <script>if(Date.now()>Date.parse('2027-01-01T00:00:00+07:00'))document.querySelector('.home-festive').remove()</script>
