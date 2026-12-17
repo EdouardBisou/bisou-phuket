@@ -2502,7 +2502,7 @@ html[data-menu-lang="ru"] .i18n-ru { display: inline; }
   overflow: hidden;
   padding: clamp(5rem, 12vh, 9rem) var(--gutter);
   background:
-    radial-gradient(120% 80% at 80% 50%, #7a1626 0%, #5a0d1a 45%, #3a0710 100%);
+#67010F;
   color: var(--cream);
 }
 .home-festive__glow {
@@ -2592,78 +2592,51 @@ html[data-menu-lang="ru"] .i18n-ru { display: inline; }
 }
 .home-festive__links a:hover { color: #E9C98B; border-color: #E9C98B; }
 
-/* The card: cream paper inside a lace border */
+/* The card: Louis's original lace card, menu set as live text on the paper */
 .festive-card {
   position: relative;
-  padding: clamp(22px, 3.2vw, 34px);
-  transform: rotate(1.2deg);
-  filter: drop-shadow(0 30px 50px rgba(20, 0, 5, 0.45)) drop-shadow(0 6px 12px rgba(20, 0, 5, 0.3));
-  transition: transform 1s var(--ease-luxe);
-}
-.festive-card:hover { transform: rotate(0deg) translateY(-4px); }
-.festive-card__lace {
-  position: absolute; inset: 0;
-  background-color: #F6EEDC;
-  background-image:
-    radial-gradient(circle at center, rgba(160, 130, 90, 0.38) 1.2px, transparent 1.9px),
-    radial-gradient(circle at center, rgba(160, 130, 90, 0.22) 3.4px, transparent 4.2px);
-  background-size: 7px 7px, 22px 22px;
-  background-position: 0 0, 11px 11px;
-  /* scalloped outer edge */
-  -webkit-mask:
-    radial-gradient(9px at 50% 9px, #000 98%, transparent) 0 0 / 22px 100% repeat-x,
-    radial-gradient(9px at 50% calc(100% - 9px), #000 98%, transparent) 0 0 / 22px 100% repeat-x,
-    radial-gradient(9px at 9px 50%, #000 98%, transparent) 0 0 / 100% 22px repeat-y,
-    radial-gradient(9px at calc(100% - 9px) 50%, #000 98%, transparent) 0 0 / 100% 22px repeat-y,
-    linear-gradient(#000 0 0) 9px 9px / calc(100% - 18px) calc(100% - 18px) no-repeat;
-          mask:
-    radial-gradient(9px at 50% 9px, #000 98%, transparent) 0 0 / 22px 100% repeat-x,
-    radial-gradient(9px at 50% calc(100% - 9px), #000 98%, transparent) 0 0 / 22px 100% repeat-x,
-    radial-gradient(9px at 9px 50%, #000 98%, transparent) 0 0 / 100% 22px repeat-y,
-    radial-gradient(9px at calc(100% - 9px) 50%, #000 98%, transparent) 0 0 / 100% 22px repeat-y,
-    linear-gradient(#000 0 0) 9px 9px / calc(100% - 18px) calc(100% - 18px) no-repeat;
-}
-.festive-card__lace::after {
-  content: ""; position: absolute;
-  inset: calc(clamp(22px, 3.2vw, 34px) - 9px);
-  border: 2px dotted rgba(160, 130, 90, 0.55);
-  border-radius: 4px;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 743 / 1592;
+  background: #67010F url("../assets/festive/lace-card-759.jpg") center / 100% 100% no-repeat;
+  background-image: image-set(url("../assets/festive/lace-card-759.jpg") 1x, url("../assets/festive/lace-card-1518.jpg") 2x);
 }
 .festive-card__paper {
-  position: relative;
-  background: linear-gradient(180deg, #FBF5E8 0%, #F6EDDA 100%);
-  box-shadow: inset 0 0 0 1px rgba(160, 130, 90, 0.25), inset 0 0 40px rgba(200, 170, 120, 0.18);
-  padding: clamp(2rem, 4vw, 2.8rem) clamp(1.2rem, 3vw, 2.2rem) clamp(2.2rem, 4vw, 3rem);
+  position: absolute;
+  top: 18.4%; bottom: 18%; left: 15%; right: 15%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center;
-  color: #2a1a14;
+  color: #1c1410;
 }
-.festive-card__logo { display: block; width: 46%; max-width: 170px; height: auto; margin: 0 auto 1.1rem; }
+.festive-card__logo { display: block; width: 30cqw; height: auto; margin: 0 auto 2.4cqw; filter: saturate(0.9); }
 .festive-card__title,
 .festive-card__sub {
-  font-family: var(--font-sans); font-weight: 600;
-  color: #8E1B22;
+  font-family: var(--font-sans); font-weight: 700;
+  color: #96231F;
   margin: 0;
-  line-height: 1.35;
+  font-size: 3.3cqw;
+  line-height: 1.28;
 }
-.festive-card__title { font-size: 1.02rem; }
-.festive-card__sub { font-size: 1.02rem; margin-bottom: 1.4rem; }
+.festive-card__sub { margin-bottom: 3.6cqw; }
 .festive-card__course h3 {
   font-family: var(--font-display); font-weight: 700;
-  font-size: 1.02rem; letter-spacing: 0.02em; text-transform: uppercase;
-  color: #A2443E;
-  margin: 0.7rem 0 0.1rem;
+  font-size: 3.3cqw; letter-spacing: 0.01em; text-transform: uppercase;
+  color: #A8524A;
+  margin: 1.9cqw 0 0.3cqw;
+  line-height: 1.15;
 }
+.festive-card__course h3:first-child { margin-top: 0; }
 .festive-card__course p {
   font-family: var(--font-display);
-  font-size: 1rem; line-height: 1.45;
-  color: #2a1a14;
-  margin: 0.1rem 0;
+  font-size: 3.1cqw; line-height: 1.45;
+  color: #1c1410;
+  margin: 0;
 }
 .festive-card__sep {
   display: block;
-  margin: 0.8rem auto 0.1rem;
-  color: #A2443E; opacity: 0.6;
-  font-size: 0.9rem;
+  margin: 0.4cqw auto 1.6cqw;
+  color: #A8524A;
+  font-size: 3cqw; letter-spacing: 0.15em; line-height: 1;
 }
 
 @media (max-width: 900px) {
@@ -2671,8 +2644,6 @@ html[data-menu-lang="ru"] .i18n-ru { display: inline; }
   .home-festive__intro { text-align: center; }
   .home-festive__facts, .home-festive__actions, .home-festive__links { justify-content: center; }
   .home-festive__lede { margin-left: auto; margin-right: auto; }
-  .festive-card, .festive-card:hover { max-width: 440px; width: 100%; margin: 0 auto; transform: none !important; }
+  .festive-card { max-width: 440px; margin: 0 auto; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .festive-card, .festive-card:hover { transform: none; transition: none; }
-}
+
