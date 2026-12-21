@@ -57,7 +57,7 @@ Our reading, and it is advice and not a Bisou policy: if your trip includes Chri
 | Chinese New Year, eve and day | Friday 5 and Saturday 6 February 2027 | Named a peak week by Phuket Expat Guide; Phuket 101 lists it among its peak weeks for hotel prices and sell-outs | Friday 8 January 2027 |
 | Valentine's Day | Sunday 14 February 2027 | Called very popular by [Phuket 101's romantic-restaurant guide](https://www.phuket101.net/romantic-restaurants-phuket/), with no booking window given; inside the mid-December to February peak | Sunday 17 January 2027 (assumed; no range published) |
 
-Chinese New Year 2027 falls on Saturday 6 February, with the Lantern Festival on 20 February ([China Travel](https://www.chinatravel.com/chinese-new-year/date)). China's official holiday dates for 2027 had not been announced when we checked on 28 October 2026. The State Council's General Office has published them between late October and early December in recent years, so the exact length of the break is not fixed yet.
+Chinese New Year 2027 falls on Saturday 6 February, with the Lantern Festival on 20 February ([China Travel](https://www.chinatravel.com/chinese-new-year/date)). China's official 2027 holiday runs nine days, from 5 to 13 February ([State Council notice, 5 November 2026](https://www.gov.cn/zhengce/content/202611/content_7085101.htm)). For the celebrations and a dinner plan, see [Chinese New Year in Phuket](/journal/chinese-new-year-phuket-dinner).
 
 ## How do resort Christmas Eve and New Year's Eve dinners work in Phuket?
 
