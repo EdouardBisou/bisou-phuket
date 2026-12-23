@@ -58,6 +58,9 @@ const MENU_QUERY = `*[_type == "menuCategory"] | order(order asc){
     price,
     priceNote,
     soldOut,
+    limited,
+    left,
+    leftUntil,
     tags,
     "image": image{
       "url": asset->url,
@@ -84,7 +87,31 @@ const TEAM_QUERY = `*[_type == "teamMember"] | order(order asc){
 // the editing surface for menu + team + site settings only.
 
 /**
- * The menu alone, read for a page a guest is looking at (api/menu-live.mjs).
+ * THE CARTE, AND TONIGHT, APART. What a guest can order changes ten times a
+ * night, and the carte once a month. So the pages are built from the carte
+ * alone, and tonight is laid over it while guests read (api/menu-live.mjs,
+ * static/menu/live.js): sold out, limited, or how many are left.
+ *
+ * A count of plates ends with the night it was made for (leftUntil). None left
+ * is sold out, whoever wrote it.
+ */
+export function apart(categories, now = Date.now()) {
+  const tonight = {};
+  for (const cat of categories) {
+    for (const it of cat.items || []) {
+      const ended = Boolean(it.leftUntil) && now >= Date.parse(it.leftUntil);
+      const left = Number.isInteger(it.left) && it.left >= 0 && !ended ? it.left : null;
+      if (it.soldOut === true || left === 0) tonight[it._id] = { out: 1 };
+      else if (left !== null) tonight[it._id] = { left };
+      else if (it.limited === true) tonight[it._id] = { few: 1 };
+      for (const field of ['soldOut', 'limited', 'left', 'leftUntil']) delete it[field];
+    }
+  }
+  return { categories, tonight };
+}
+
+/**
+ * The menu and tonight, read for a page a guest is looking at (api/menu-live.mjs).
  * Through Sanity's CDN: it is refreshed on every publish, and its monthly quota
  * is four times the direct one. Strict on purpose: it throws, it never answers
  * an empty menu in place of an error.
@@ -119,7 +146,7 @@ export async function fetchAll() {
   ]);
   return {
     settings: settings || null,
-    categories: Array.isArray(categories) ? categories : [],
+    categories: Array.isArray(categories) ? apart(categories).categories : [],
     team: Array.isArray(team) ? team : []
   };
 }

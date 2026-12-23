@@ -32,6 +32,27 @@ export default defineType({
       initialValue: false
     }),
     defineField({
+      name: 'limited',
+      title: 'Limited',
+      type: 'boolean',
+      description: 'ON: guests read "Limited" on this item. Changed from Mise during the night.',
+      initialValue: false
+    }),
+    defineField({
+      name: 'left',
+      title: 'How many are left',
+      type: 'number',
+      description: 'Guests read "3 left". Empty: nobody counts. 0 is sold out. Changed from Mise during the night.',
+      validation: (r) => r.integer().min(0).max(999)
+    }),
+    defineField({
+      name: 'leftUntil',
+      title: 'The count ends at',
+      type: 'datetime',
+      description: 'Written by Mise: a count of plates ends with the night. Empty: it stays until someone changes it.',
+      hidden: ({ document }) => typeof document?.left !== 'number'
+    }),
+    defineField({
       name: 'suspended',
       title: 'Taken off the menu',
       type: 'boolean',

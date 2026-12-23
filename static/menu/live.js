@@ -1,23 +1,34 @@
 /* =====================================================
    /menu · the menu follows the kitchen
-   The page is built in advance. This asks the site for a short mark of the menu
-   as it is now: at opening, when the guest comes back to the page, and every
-   30 seconds while it is on screen. When the mark is not the page's own, it takes
-   the fresh menu (api/menu-live.mjs, drawn by the same code as the build) and
-   changes only what changed. No answer, an error or an empty menu changes
-   nothing: the guest keeps the page she has.
+   The page is built in advance, from the carte alone. This asks the site what is
+   true now: at opening, when the guest comes back to the page, and every 30
+   seconds while it is on screen. Two things come back:
 
-   Loaded BEFORE menu.js, so it can note the page as built, untouched by scripts.
+     tonight   what is sold out, limited, or nearly gone. It is laid over the
+               cards at once.
+     mark      a short mark of the carte. When it is not the page's own, the
+               fresh menu follows (api/menu-live.mjs, drawn by the same code as
+               the build) and only what changed is changed.
+
+   No answer, an error or an empty menu changes nothing: the guest keeps the page
+   she has.
+
+   The home page lists the dishes too, but has no mark: it is told tonight only,
+   once its list comes near the screen.
+
+   On /menu, loaded BEFORE menu.js, so it can note the page as built, untouched by
+   scripts.
    ===================================================== */
 (() => {
   const page = document.querySelector('[data-menu-mark]');
-  if (!page || !window.fetch) return;
+  const first = document.querySelector('[data-item-id]');
+  if ((!page && !first) || !window.fetch) return;
 
   const EVERY = 30000;
   const LIMIT = 8000;
-  const zones = Array.from(document.querySelectorAll('[data-live]'));
+  const zones = page ? Array.from(document.querySelectorAll('[data-live]')) : [document.body];
   const built = new Map(zones.map((z) => [z, z.innerHTML]));
-  let mark = page.dataset.menuMark;
+  let mark = page && page.dataset.menuMark;
   let asking = false;
 
   async function ask(query) {
@@ -121,19 +132,57 @@
     }
   }
 
+  /* ---------- Tonight, over the carte ---------- */
+  // Sold out is a class: the stylesheet greys the card and says it in the
+  // guest's language. A dish there is little of gets a small tag of its own.
+  const TAG_AT = '.pm-dish__media-wrap, .menu__item-name, .pm-diet__name';
+  let laid = '{}';
+  function lift() {
+    zones.flatMap(cards).forEach((c) => c.classList.remove('is-sold-out'));
+    document.querySelectorAll('[data-tonight]').forEach((t) => t.remove());
+    laid = '{}';
+  }
+  function lay(tonight) {
+    const said = JSON.stringify(tonight || {});
+    if (said === laid) return;
+    lift();
+    laid = said;
+    zones.flatMap(cards).forEach((card) => {
+      const state = tonight[card.dataset.itemId];
+      if (!state) return;
+      if (state.out) {
+        card.classList.add('is-sold-out');
+        return;
+      }
+      const place = card.querySelector(TAG_AT);
+      if (!place || !state.few) return;
+      const tag = document.createElement('span');
+      tag.className = 'pm-few';
+      tag.dataset.tonight = '';
+      tag.innerHTML = state.few;
+      place.append(tag);
+    });
+    document.dispatchEvent(new CustomEvent('bisou:tonight'));
+  }
+
   async function look() {
     if (asking || document.hidden) return;
     asking = true;
     try {
       const now = await ask('version');
-      if (now.mark && now.mark !== mark) {
+      if (page && now.mark && now.mark !== mark) {
         const fresh = await ask('menu&v=' + encodeURIComponent(now.mark));
-        if (fresh.mark && fresh.parts && fresh.mark !== mark) {
+        if (fresh.mark && fresh.parts) {
+          // Tonight comes off first: cards are compared carte to carte.
+          lift();
           show(fresh.parts);
           mark = fresh.mark;
           page.dataset.menuMark = mark;
+          lay(fresh.tonight);
+          return;
         }
       }
+      if (now.mark) lay(now.tonight);
     } catch (e) {
       // the page stays as it is, and asks again at the next turn
     } finally {
@@ -141,8 +190,21 @@
     }
   }
 
-  setTimeout(look, 0); // after menu.js has wired the page
-  setInterval(look, EVERY);
-  document.addEventListener('visibilitychange', look);
-  window.addEventListener('pageshow', (e) => { if (e.persisted) look(); });
+  function follow() {
+    look();
+    setInterval(look, EVERY);
+    document.addEventListener('visibilitychange', look);
+    window.addEventListener('pageshow', (e) => { if (e.persisted) look(); });
+  }
+  if (page) {
+    setTimeout(follow, 0); // after menu.js has wired the page
+  } else if (window.IntersectionObserver) {
+    const eye = new IntersectionObserver((seen) => {
+      if (!seen.some((s) => s.isIntersecting)) return;
+      eye.disconnect();
+      follow();
+    }, { rootMargin: '800px 0px' });
+    // The whole section: a phone and a computer each hide one of its two lists.
+    eye.observe(document.getElementById('menu') || document.body);
+  }
 })();

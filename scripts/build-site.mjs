@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import { fetchAll } from './sanity-fetch.mjs';
+import { contentMark } from './build-mark.mjs';
 import { escHtml, escAttr, sanityImg, slugify, renderPhotoMenu, renderMenu, menuParts } from './menu-render.mjs';
 import { LOCALES, localeMeta, LOCALE_LABELS, LOCALE_NAMES, STRINGS } from './i18n.mjs';
 
@@ -1120,6 +1121,12 @@ async function build() {
   console.log('[build] node version:', process.version);
   console.log('[build] ============================================');
 
+  // Read before the content: a publish in between leaves an old mark, and the
+  // next deploy builds again. Never the other way round.
+  const mark = await contentMark().catch((error) => {
+    console.warn('[build] no build mark:', error.message);
+    return null;
+  });
   console.log('[build] fetching content from Sanity (menu + team + settings)');
   const data = await fetchAll();
   const dishCount = data.categories.reduce((n, c) => n + (c.items?.length || 0), 0);
@@ -1190,6 +1197,8 @@ async function build() {
 
   await fs.writeFile(path.join(DIST, 'sitemap.xml'), generateSitemap(journal, LOCALES), 'utf-8');
   console.log(`[build] generated sitemap.xml (5 core + ${LOCALES.length} locale homepages + ${journal.length} journal posts)`);
+
+  if (mark !== null) await fs.writeFile(path.join(DIST, 'build-mark.json'), JSON.stringify({ content: mark }), 'utf-8');
 
   console.log('[build] writing llms.txt');
   await fs.writeFile(path.join(DIST, 'llms.txt'), renderLlmsTxt(journal), 'utf-8');

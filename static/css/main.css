@@ -2667,3 +2667,19 @@ html[data-menu-lang="ru"] .pm-dish.is-sold-out .pm-dish__media-wrap::after { con
   padding: 2px 8px; border-radius: 999px;
 }
 html[data-menu-lang="ru"] .menu__item.is-sold-out .menu__item-name::after { content: "Нет в наличии"; }
+
+/* LIMITED, or how many are left. Laid over the card by static/menu/live.js, in
+   the place where Sold out stands: a dish is never both. */
+.pm-few {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  font-family: var(--font-sans); font-size: 0.56rem; font-weight: 600; line-height: 1.35;
+  letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+  color: var(--peach-dark); background: rgba(255, 248, 239, 0.95);
+  box-shadow: 0 0 0 1px rgba(110, 31, 42, 0.28);
+  padding: 4px 9px; border-radius: 999px; pointer-events: none;
+}
+.menu__item-name .pm-few, .pm-diet__name .pm-few {
+  position: static; display: inline-block; flex: 0 0 auto; align-self: center;
+  margin-left: 8px; padding: 2px 8px; vertical-align: middle; background: none;
+}
+.menu__item-name .pm-few { margin-left: 0; }

@@ -106,7 +106,7 @@ export function renderPhotoMenu(categories, { kinds = ['food'], exclude = [] } =
             </button>`
             : `<div class="pm-dish__media pm-dish__media--empty" aria-hidden="true"></div>`;
           return `
-          <figure class="pm-dish${it.soldOut ? ' is-sold-out' : ''}" data-item-id="${escAttr(it._id)}">
+          <figure class="pm-dish" data-item-id="${escAttr(it._id)}">
             <div class="pm-dish__media-wrap">${media}</div>
             <figcaption class="pm-dish__cap">
               <span class="pm-dish__name">${bi(it.name, it.nameRu)}</span>
@@ -150,7 +150,7 @@ export function renderMenu(categories, { kinds = ['food', 'drink', 'wine'] } = {
               const rawImage = it.image && it.image.url ? it.image.url : '';
               const imageUrl = rawImage ? sanityImg(rawImage, { width: 720, quality: 80 }) : '';
               return `
-              <li class="menu__item${it.soldOut ? ' is-sold-out' : ''}"
+              <li class="menu__item"
                   data-dish
                   data-item-id="${escAttr(it._id)}"
                   data-dish-name="${escAttr(it.name)}"
@@ -181,6 +181,21 @@ export function renderMenu(categories, { kinds = ['food', 'drink', 'wine'] } = {
       </div>`;
     })
     .join('\n');
+}
+
+/**
+ * Tonight, in the words a guest reads, by dish: sold out (the page greys the
+ * card and says it), limited, or how many are left. Russian: to be proofread by
+ * a native speaker, like every translation here.
+ */
+export function tonightWords(tonight) {
+  return Object.fromEntries(
+    Object.entries(tonight).map(([id, state]) => {
+      if (state.out) return [id, { out: 1 }];
+      const few = state.left == null ? bi('Limited', 'Количество ограничено') : bi(`${state.left} left`, `Осталось: ${state.left}`);
+      return [id, { few }];
+    })
+  );
 }
 
 /**

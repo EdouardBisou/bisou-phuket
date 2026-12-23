@@ -6,7 +6,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { menuLive } from '../api/menu-live.mjs';
 import { menuParts } from './menu-render.mjs';
-import { fetchMenu } from './sanity-fetch.mjs';
+import { apart, fetchMenu } from './sanity-fetch.mjs';
+import { markOf, skips } from './build-mark.mjs';
 
 const menu = () => [
   { _id: 'c1', title: 'Plates', kind: 'food', slug: 'plates', order: 1, items: [
@@ -34,16 +35,14 @@ test('the same menu has the same mark, and the answer is shared for ten seconds'
   assert.match(a.headers.get('cache-control'), /s-maxage=10/);
 });
 
-test('each change a guest can see moves the mark', () => {
+test('each change of the carte moves the mark', () => {
   const start = menuParts(menu()).mark;
   const changes = {
     price: (m) => { m[0].items[0].price = 310; },
     name: (m) => { m[0].items[0].name = 'French onion soup'; },
-    soldOut: (m) => { m[0].items[1].soldOut = true; },
     order: (m) => { m[0].items.reverse(); },
     added: (m) => { m[0].items.push({ _id: 'd3', name: 'Leeks', price: 240 }); },
-    removed: (m) => { m[0].items.pop(); },
-    drink: (m) => { m[1].items[0].soldOut = true; }
+    removed: (m) => { m[0].items.pop(); }
   };
   for (const [what, change] of Object.entries(changes)) {
     const m = menu();
@@ -52,13 +51,55 @@ test('each change a guest can see moves the mark', () => {
   }
 });
 
-test('a sold out dish carries the class and its id in both layouts', () => {
+test('tonight travels apart from the carte, and never moves its mark', async () => {
   const m = menu();
   m[0].items[0].soldOut = true;
-  const { parts } = menuParts(m);
-  assert.match(parts.food, /is-sold-out[^>]*data-item-id="d1"/s);
-  assert.match(parts.photo, /is-sold-out[^>]*data-item-id="d1"/s);
-  assert.doesNotMatch(parts.food, /is-sold-out[^>]*data-item-id="d2"/s);
+  Object.assign(m[0].items[1], { left: 3, leftUntil: new Date(Date.now() + 60_000).toISOString() });
+  m[1].items[0].limited = true;
+  const now = await (await get(async () => m)).json();
+  assert.equal(now.mark, menuParts(menu()).mark);
+  assert.deepEqual(Object.keys(now.tonight).sort(), ['d1', 'd2', 'k1']);
+  assert.deepEqual(now.tonight.d1, { out: 1 });
+  assert.match(now.tonight.d2.few, /3 left/);
+  assert.match(now.tonight.k1.few, /Limited/);
+});
+
+test('a count ends with its night, and none left is sold out', () => {
+  const at = Date.parse('2026-12-24T22:00:00Z');
+  const one = (over, now = at) => {
+    const m = menu();
+    Object.assign(m[0].items[0], over);
+    return apart(m, now).tonight.d1;
+  };
+  assert.deepEqual(one({ left: 4, leftUntil: '2026-12-24T22:00:01Z' }), { left: 4 });
+  assert.equal(one({ left: 4, leftUntil: '2026-12-24T22:00:00Z' }), undefined);
+  assert.deepEqual(one({ left: 4 }, at + 1e12), { left: 4 });
+  assert.deepEqual(one({ left: 0 }), { out: 1 });
+  assert.deepEqual(one({ left: 4, soldOut: true }), { out: 1 });
+  assert.equal(one({ left: -2 }), undefined);
+  assert.equal(one({ left: '4' }), undefined);
+});
+
+test('the pages are built from the carte alone', () => {
+  const m = menu();
+  Object.assign(m[0].items[0], { soldOut: true, limited: true, left: 2 });
+  const { categories } = apart(m);
+  assert.deepEqual(menuParts(categories).parts, menuParts(menu()).parts);
+});
+
+test('a build is skipped when only tonight changed, and never when in doubt', () => {
+  const docs = [{ _id: 'd1', _rev: 'a', _updatedAt: 'x', name: 'Soup', price: 290, soldOut: false }];
+  const mark = markOf(docs);
+  assert.equal(markOf([{ ...docs[0], _rev: 'b', _updatedAt: 'y', soldOut: true, autoSoldOut: true, left: 3, leftUntil: 'z', limited: true }]), mark);
+  assert.equal(markOf([{ price: 290, name: 'Soup', _id: 'd1' }]), mark);
+  assert.notEqual(markOf([{ ...docs[0], price: 310 }]), mark);
+  const env = { VERCEL_ENV: 'production', VERCEL_GIT_PREVIOUS_SHA: 'c1', VERCEL_GIT_COMMIT_SHA: 'c1' };
+  assert.equal(skips({ env, live: mark, now: mark }), true);
+  assert.equal(skips({ env, live: mark, now: 'other' }), false);
+  assert.equal(skips({ env, live: undefined, now: undefined }), false);
+  assert.equal(skips({ env: { ...env, VERCEL_GIT_COMMIT_SHA: 'c2' }, live: mark, now: mark }), false);
+  assert.equal(skips({ env: { ...env, VERCEL_GIT_PREVIOUS_SHA: '' }, live: mark, now: mark }), false);
+  assert.equal(skips({ env: { ...env, VERCEL_ENV: 'preview' }, live: mark, now: mark }), false);
 });
 
 test('an error or an empty menu is a 503 nobody keeps', async () => {

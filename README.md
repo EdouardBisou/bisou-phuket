@@ -75,7 +75,16 @@ empty menu changes nothing.
 Build and live address draw with the same code, `scripts/menu-render.mjs`. Change
 a card there and both follow. `npm test` covers it.
 
-In Sanity, `soldOut` greys a dish, `suspended` takes it off the menu.
+In Sanity, `soldOut` greys a dish, `suspended` takes it off the menu. `limited` and
+`left` say "Limited" or "3 left"; a `left` of 0 is sold out, and a count ends at
+`leftUntil`.
+
+Those four are TONIGHT, and tonight is never built into a page. The pages hold the
+carte alone; `live.js` lays tonight over it, on /menu and on the home page. So a
+dish sold out costs no build: `vercel.json` runs `scripts/build-mark.mjs` first,
+which skips a build when only tonight changed. Known limit: a price changed and
+put back within the minute a build takes can leave the old build's price on the
+home page until the next publish. /menu itself always follows.
 
 ## Brand identity
 
