@@ -25,6 +25,20 @@ export default defineType({
       validation: (r) => r.required()
     }),
     defineField({
+      name: 'soldOut',
+      title: 'Sold out / Out of stock',
+      type: 'boolean',
+      description: 'Toggle ON when this item is temporarily unavailable. It stays on the menu, greyed out with a "Sold out" tag. Toggle OFF to restore.',
+      initialValue: false
+    }),
+    defineField({
+      name: 'suspended',
+      title: 'Taken off the menu',
+      type: 'boolean',
+      description: 'ON: guests do not see this item at all. Nothing is lost, switch it OFF to bring it back. For a dish that is only out tonight, use Sold out.',
+      initialValue: false
+    }),
+    defineField({
       name: 'description',
       title: 'Description',
       type: 'text',

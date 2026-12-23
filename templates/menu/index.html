@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Poiret+One&family=Italiana&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/css/main.css?v=44" />
+  <link rel="stylesheet" href="/css/main.css?v=45" />
   <link rel="stylesheet" href="/menu/menu.css?v=3" />
 
   <!-- Google Analytics 4 -->
@@ -88,7 +88,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-menu-mark="{{menu_mark}}">
 
     <!-- ========= DESKTOP: the existing tabbed menu (>=701px) ========= -->
     <section class="menu menu--paper menu-desktop">
@@ -109,7 +109,7 @@
         </button>
       </div>
 
-      <div class="menu__panels" data-menu-panels>
+      <div class="menu__panels" data-menu-panels data-live="food">
         <!-- BUILD:MENU -->
         <!-- /BUILD:MENU -->
       </div>
@@ -121,8 +121,10 @@
         <span class="pm-head__eyebrow">The Menu</span>
         <h2 class="pm-head__title">Every dish, in <em>photos</em></h2>
       </header>
+      <div data-live="photo">
       <!-- BUILD:PHOTOMENU -->
       <!-- /BUILD:PHOTOMENU -->
+      </div>
       <a class="pm-drinks" href="#cat-cocktails">Cocktails&nbsp;&rarr;</a>
     </div>
 
@@ -166,6 +168,7 @@
     <p style="text-align:center;font-size:0.7rem;opacity:0.5;margin-top:1.4rem">Website by <a href="https://novotize.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Novotize</a></p>
   </footer>
 
-  <script src="/menu/menu.js?v=5" defer></script>
+  <script src="/menu/live.js?v=1" defer></script>
+  <script src="/menu/menu.js?v=6" defer></script>
 </body>
 </html>

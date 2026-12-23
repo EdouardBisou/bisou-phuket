@@ -2636,3 +2636,34 @@ html[data-menu-lang="ru"] .i18n-ru { display: inline; }
   .festive-card { max-width: 440px; margin: 0 auto; }
 }
 
+/* ============================================================
+   SOLD OUT / OUT OF STOCK (toggled per item in Sanity; refreshed live on /menu)
+   ============================================================ */
+.pm-dish__media-wrap { position: relative; display: block; }
+.pm-dish.is-sold-out .pm-dish__img,
+.pm-dish.is-sold-out .pm-dish__media--empty { filter: grayscale(1); opacity: 0.5; }
+.pm-dish.is-sold-out .pm-dish__name,
+.pm-dish.is-sold-out .pm-dish__price { opacity: 0.5; }
+.pm-dish.is-sold-out .pm-dish__media-wrap::after {
+  content: "Sold out";
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  font-family: var(--font-sans); font-size: 0.56rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #fff; background: rgba(110, 31, 42, 0.92);
+  padding: 4px 9px; border-radius: 999px; pointer-events: none;
+}
+html[data-menu-lang="ru"] .pm-dish.is-sold-out .pm-dish__media-wrap::after { content: "Нет в наличии"; }
+
+.menu__item.is-sold-out > .menu__item-name > span:first-child,
+.menu__item.is-sold-out .menu__item-price,
+.menu__item.is-sold-out .menu__item-desc { opacity: 0.45; }
+.menu__item.is-sold-out .menu__item-name::after {
+  content: "Sold out";
+  /* the old dotted leader stretched this box; a tag is only as wide as its word */
+  display: inline-block; flex: 0 0 auto; align-self: center; margin: 0; border: 0; transform: none;
+  font-family: var(--font-sans); font-size: 0.56rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: #fff; background: rgba(110, 31, 42, 0.92);
+  padding: 2px 8px; border-radius: 999px;
+}
+html[data-menu-lang="ru"] .menu__item.is-sold-out .menu__item-name::after { content: "Нет в наличии"; }

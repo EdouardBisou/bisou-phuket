@@ -1,5 +1,5 @@
 /**
- * Sanity fetcher for the build script. Read-only public CDN access.
+ * Sanity fetcher for the build script. Read-only public access.
  * No token required: project 5oq4q4y4 / dataset production are public reads.
  */
 
@@ -17,11 +17,13 @@ const dataset =
 
 const apiVersion = '2024-10-01';
 
+// Read live, never the CDN: a publish starts the build, so it runs seconds after
+// the edit it exists to pick up. A cached read would bake yesterday's menu.
 export const sanity = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true,
+  useCdn: false,
   perspective: 'published'
 });
 
@@ -47,7 +49,7 @@ const MENU_QUERY = `*[_type == "menuCategory"] | order(order asc){
   order,
   description,
   footnote,
-  "items": *[_type == "menuItem" && references(^._id)] | order(order asc){
+  "items": *[_type == "menuItem" && references(^._id) && suspended != true] | order(order asc){
     _id,
     name,
     nameRu,
@@ -55,6 +57,7 @@ const MENU_QUERY = `*[_type == "menuCategory"] | order(order asc){
     descriptionRu,
     price,
     priceNote,
+    soldOut,
     tags,
     "image": image{
       "url": asset->url,
@@ -79,6 +82,18 @@ const TEAM_QUERY = `*[_type == "teamMember"] | order(order asc){
 // Journal posts are NOT fetched from Sanity. They are authored in-repo as
 // markdown (content/journal/*.md) and loaded by the build script. Sanity is
 // the editing surface for menu + team + site settings only.
+
+/**
+ * The menu alone, read for a page a guest is looking at (api/menu-live.mjs).
+ * Through Sanity's CDN: it is refreshed on every publish, and its monthly quota
+ * is four times the direct one. Strict on purpose: it throws, it never answers
+ * an empty menu in place of an error.
+ */
+export async function fetchMenu(client = sanity.withConfig({ useCdn: true })) {
+  const categories = await client.fetch(MENU_QUERY);
+  if (!Array.isArray(categories)) throw new Error('the menu read is not a list');
+  return categories;
+}
 
 /**
  * Fetch everything the build needs in one round trip.

@@ -10,15 +10,12 @@
 
   /* ---------- Desktop: tabs (no GSAP, CSS handles the fade) ---------- */
   function wireMenuTabs() {
-    const tabs = qsa('[data-menu-tabs] button');
-    const panels = qsa('.menu__panel');
-    if (!tabs.length) return;
-    tabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const kind = btn.dataset.tab;
-        tabs.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-        panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === kind));
-      });
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-menu-tabs] button');
+      if (!btn) return;
+      const scope = btn.closest('.menu') || document;
+      qsa('button', btn.closest('[data-menu-tabs]')).forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      qsa('.menu__panel', scope).forEach((p) => p.classList.toggle('is-active', p.dataset.panel === btn.dataset.tab));
     });
   }
 
@@ -55,8 +52,7 @@
 
   function wireMenuHover() {
     const card = qs('[data-menu-hover]');
-    const menu = qs('.menu');
-    if (!card || !menu) return;
+    if (!card || !qs('.menu')) return;
     const cardImg = qs('.menu-hover__img', card);
     const cardPh = qs('.menu-hover__placeholder', card);
     const CARD_W = 240, CARD_H = 360, OFFSET_X = 20, OFFSET_Y = 20;
@@ -78,7 +74,7 @@
     }
     function onMove(e) {
       const dish = e.target.closest('[data-dish]');
-      if (!dish || !menu.contains(dish)) {
+      if (!dish || !dish.closest('.menu')) {
         if (active) { active = null; card.classList.remove('is-visible'); card.setAttribute('aria-hidden', 'true'); }
         return;
       }
@@ -98,12 +94,21 @@
       target.x = next.x; target.y = next.y;
     }
     function onLeave() { active = null; card.classList.remove('is-visible'); card.setAttribute('aria-hidden', 'true'); }
-    menu.addEventListener('mousemove', onMove);
-    menu.addEventListener('mouseleave', onLeave);
+    document.addEventListener('mousemove', onMove);
+    document.documentElement.addEventListener('mouseleave', onLeave);
   }
 
   /* ---------- Mobile: sticky chips scroll-spy + tap-to-jump ---------- */
+  // Again after a fresh menu (live.js): the same bar is left alone, a new one is
+  // wired and the old one stops watching.
+  let bar = null;
+  let spy = null;
   function wireChips() {
+    const nav = qs('[data-pm-chips]');
+    if (nav && nav === bar) return;
+    if (spy) spy.disconnect();
+    bar = nav;
+    spy = null;
     const chips = qsa('[data-pm-chips] .pm-chip');
     const cats = qsa('[data-pm-cat]');
     if (!chips.length || !cats.length) return;
@@ -113,9 +118,9 @@
     function setActive(id) {
       chips.forEach((c) => c.classList.toggle('is-active', c.dataset.chip === id));
       const active = chipFor(id);
-      if (active && active.scrollIntoView) {
-        active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-      }
+      // Slide the bar sideways only. scrollIntoView here also moved the page, and
+      // on an iPhone it cancelled the jump to the category the guest had tapped.
+      if (active) nav.scrollTo({ left: Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2), behavior: 'smooth' });
     }
 
     // Smooth-scroll on tap (native anchor + scroll-margin handles offset);
@@ -140,6 +145,7 @@
       { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
     );
     cats.forEach((c) => io.observe(c));
+    spy = io;
   }
 
   /* ---------- Mobile: tap-to-zoom lightbox ---------- */
@@ -163,12 +169,12 @@
       img.removeAttribute('src');
     }
 
-    qsa('[data-pm-zoom]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const full = btn.dataset.full;
-        const inner = btn.querySelector('img');
-        if (full) open(full, inner ? inner.alt : '');
-      });
+    // One listener for every photo: cards change while the page is open.
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pm-zoom]');
+      if (!btn) return;
+      const inner = btn.querySelector('img');
+      if (btn.dataset.full) open(btn.dataset.full, inner ? inner.alt : '');
     });
     box.addEventListener('click', (e) => { if (e.target === box || e.target === img) close(); });
     if (closeBtn) closeBtn.addEventListener('click', close);
@@ -204,6 +210,7 @@
     wireMenuTabs();
     wireMenuHover();
     wireChips();
+    document.addEventListener('bisou:menu-fresh', wireChips);
     wireLightbox();
     wireLangToggle();
   }

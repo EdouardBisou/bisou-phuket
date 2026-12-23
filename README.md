@@ -64,6 +64,19 @@ npm run sanity:deploy
 
 Studio lives at https://bisoubangkok.sanity.studio.
 
+## The live menu
+
+`/menu` is built in advance, then follows Sanity while guests read it.
+`static/menu/live.js` asks `/api/menu-live` for a short mark of the menu at
+opening, when the guest comes back, and every 30 seconds. When the mark moved it
+takes the fresh menu and changes only the cards that changed. An error or an
+empty menu changes nothing.
+
+Build and live address draw with the same code, `scripts/menu-render.mjs`. Change
+a card there and both follow. `npm test` covers it.
+
+In Sanity, `soldOut` greys a dish, `suspended` takes it off the menu.
+
 ## Brand identity
 
 - Palette: cream paper (#FFF8EF), ink noir (#0E0E0E), deep bordeaux (#6E1F2A)
