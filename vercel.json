@@ -3,7 +3,6 @@
   "framework": null,
   "installCommand": "npm install",
   "buildCommand": "npm run build",
-  "ignoreCommand": "node scripts/build-mark.mjs",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,

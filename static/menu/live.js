@@ -1,11 +1,11 @@
 /* =====================================================
    /menu · the menu follows the kitchen
    The page is built in advance, from the carte alone. This asks the site what is
-   true now: at opening, when the guest comes back to the page, and every 30
+   true now: at opening, when the guest comes back to the page, and every 15
    seconds while it is on screen. Two things come back:
 
      tonight   what is sold out, limited, or nearly gone. It is laid over the
-               cards at once.
+               cards at once. Null when nobody knows: nothing moves.
      mark      a short mark of the carte. When it is not the page's own, the
                fresh menu follows (api/menu-live.mjs, drawn by the same code as
                the build) and only what changed is changed.
@@ -14,7 +14,7 @@
    she has.
 
    The home page lists the dishes too, but has no mark: it is told tonight only,
-   once its list comes near the screen.
+   when its list comes near the screen and when the guest comes back to it.
 
    On /menu, loaded BEFORE menu.js, so it can note the page as built, untouched by
    scripts.
@@ -24,7 +24,7 @@
   const first = document.querySelector('[data-item-id]');
   if ((!page && !first) || !window.fetch) return;
 
-  const EVERY = 30000;
+  const EVERY = 15000;
   const LIMIT = 8000;
   const zones = page ? Array.from(document.querySelectorAll('[data-live]')) : [document.body];
   const built = new Map(zones.map((z) => [z, z.innerHTML]));
@@ -137,18 +137,20 @@
   // guest's language. A dish there is little of gets a small tag of its own.
   const TAG_AT = '.pm-dish__media-wrap, .menu__item-name, .pm-diet__name';
   let laid = '{}';
+  let known = {};
   function lift() {
     zones.flatMap(cards).forEach((c) => c.classList.remove('is-sold-out'));
     document.querySelectorAll('[data-tonight]').forEach((t) => t.remove());
     laid = '{}';
   }
   function lay(tonight) {
-    const said = JSON.stringify(tonight || {});
+    if (tonight) known = tonight;
+    const said = JSON.stringify(known);
     if (said === laid) return;
     lift();
     laid = said;
     zones.flatMap(cards).forEach((card) => {
-      const state = tonight[card.dataset.itemId];
+      const state = known[card.dataset.itemId];
       if (!state) return;
       if (state.out) {
         card.classList.add('is-sold-out');
@@ -182,7 +184,7 @@
           return;
         }
       }
-      if (now.mark) lay(now.tonight);
+      lay(now.tonight);
     } catch (e) {
       // the page stays as it is, and asks again at the next turn
     } finally {
@@ -192,7 +194,7 @@
 
   function follow() {
     look();
-    setInterval(look, EVERY);
+    if (page) setInterval(look, EVERY);
     document.addEventListener('visibilitychange', look);
     window.addEventListener('pageshow', (e) => { if (e.persisted) look(); });
   }

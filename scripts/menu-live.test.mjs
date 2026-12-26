@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { menuLive } from '../api/menu-live.mjs';
 import { menuParts } from './menu-render.mjs';
 import { apart, fetchMenu } from './sanity-fetch.mjs';
-import { markOf, skips } from './build-mark.mjs';
+import { askMise, tonightFrom } from './tonight.mjs';
 
 const menu = () => [
   { _id: 'c1', title: 'Plates', kind: 'food', slug: 'plates', order: 1, items: [
@@ -18,21 +18,22 @@ const menu = () => [
     { _id: 'k1', name: 'Spritz', price: 350, order: 1 }
   ] }
 ];
-const get = (read, part) => menuLive(read)(new Request('http://site/api/menu-live' + (part ? '?part=' + part : '')));
+const NOT_YET = async () => ({ on: false });
+const get = (read, part, night = NOT_YET) => menuLive(read, night)(new Request('http://site/api/menu-live' + (part ? '?part=' + part : '')));
 const quiet = async (run) => {
   const said = console.error;
   console.error = () => {};
   try { return await run(); } finally { console.error = said; }
 };
 
-test('the same menu has the same mark, and the answer is shared for ten seconds', async () => {
+test('the same menu has the same mark, and the answer is shared for five seconds', async () => {
   const a = await get(async () => menu());
   const b = await get(async () => menu(), 'menu');
   const [x, y] = [await a.json(), await b.json()];
   assert.equal(x.mark, y.mark);
   assert.equal(x.mark, menuParts(menu()).mark);
   assert.deepEqual(y.parts, menuParts(menu()).parts);
-  assert.match(a.headers.get('cache-control'), /s-maxage=10/);
+  assert.match(a.headers.get('cache-control'), /s-maxage=5/);
 });
 
 test('each change of the carte moves the mark', () => {
@@ -51,55 +52,65 @@ test('each change of the carte moves the mark', () => {
   }
 });
 
-test('tonight travels apart from the carte, and never moves its mark', async () => {
+const mise = (dishes) => async () => ({ on: true, timeZone: 'Asia/Bangkok', dayStartsAt: 300, dishes });
+
+test('tonight comes from Mise once it holds the menu, and never moves the mark', async () => {
   const m = menu();
-  m[0].items[0].soldOut = true;
-  Object.assign(m[0].items[1], { left: 3, leftUntil: new Date(Date.now() + 60_000).toISOString() });
-  m[1].items[0].limited = true;
-  const now = await (await get(async () => m)).json();
+  m[0].items[0].soldOut = true; // the studio's switch is not read any more
+  const until = new Date(Date.now() + 60_000).toISOString();
+  const now = await (await get(async () => m, 'version', mise({ d2: { left: 3, until }, k1: { few: true } }))).json();
   assert.equal(now.mark, menuParts(menu()).mark);
-  assert.deepEqual(Object.keys(now.tonight).sort(), ['d1', 'd2', 'k1']);
-  assert.deepEqual(now.tonight.d1, { out: 1 });
+  assert.deepEqual(Object.keys(now.tonight).sort(), ['d2', 'k1']);
   assert.match(now.tonight.d2.few, /3 left/);
   assert.match(now.tonight.k1.few, /Limited/);
 });
 
-test('a count ends with its night, and none left is sold out', () => {
-  const at = Date.parse('2026-12-24T22:00:00Z');
-  const one = (over, now = at) => {
-    const m = menu();
-    Object.assign(m[0].items[0], over);
-    return apart(m, now).tonight.d1;
-  };
-  assert.deepEqual(one({ left: 4, leftUntil: '2026-12-24T22:00:01Z' }), { left: 4 });
-  assert.equal(one({ left: 4, leftUntil: '2026-12-24T22:00:00Z' }), undefined);
-  assert.deepEqual(one({ left: 4 }, at + 1e12), { left: 4 });
-  assert.deepEqual(one({ left: 0 }), { out: 1 });
-  assert.deepEqual(one({ left: 4, soldOut: true }), { out: 1 });
-  assert.equal(one({ left: -2 }), undefined);
-  assert.equal(one({ left: '4' }), undefined);
+test('until then the switch of the studio says it, but never one a timed job turned on', async () => {
+  const m = menu();
+  m[0].items[0].soldOut = true;
+  Object.assign(m[0].items[1], { soldOut: true, autoSoldOut: true });
+  assert.deepEqual((await (await get(async () => m)).json()).tonight, { d1: { out: 1 } });
+});
+
+test('one that fails leaves the other standing', async () => {
+  await quiet(async () => {
+    const lost = await (await get(async () => menu(), 'version', async () => null)).json();
+    assert.equal(lost.tonight, null);
+    assert.equal(lost.mark, menuParts(menu()).mark);
+    const down = async () => { throw new Error('down'); };
+    const night = await get(down, 'version', mise({ d1: { out: true } }));
+    assert.deepEqual(await night.json(), { mark: null, tonight: { d1: { out: 1 } } });
+    assert.equal((await get(down, 'menu', mise({ d1: { out: true } }))).status, 503);
+  });
+});
+
+test('a last order stops the dish at its hour, through midnight, until the day begins', () => {
+  const at = (iso) => tonightFrom({ timeZone: 'Asia/Bangkok', dayStartsAt: 300, dishes: { d1: { lastOrder: '23:30' } } }, Date.parse(iso)).d1;
+  assert.equal(at('2026-12-26T16:29:59Z'), undefined);
+  assert.deepEqual(at('2026-12-26T16:30:00Z'), { out: 1 });
+  assert.deepEqual(at('2026-12-26T21:59:00Z'), { out: 1 });
+  assert.equal(at('2026-12-26T22:00:00Z'), undefined);
+});
+
+test('a count ends with its night', () => {
+  const at = (now) => tonightFrom({ timeZone: 'Asia/Bangkok', dayStartsAt: 300, dishes: { d1: { left: 4, until: '2026-12-26T22:00:00Z' } } }, Date.parse(now)).d1;
+  assert.deepEqual(at('2026-12-26T21:59:59Z'), { left: 4 });
+  assert.equal(at('2026-12-26T22:00:00Z'), undefined);
+});
+
+test('Mise is believed, not there, or silent, and nothing else', async () => {
+  const says = (r) => askMise('http://mise', async () => r);
+  assert.equal((await says(Response.json({ on: true, dishes: {} }))).on, true);
+  for (const r of [new Response('', { status: 404 }), new Response('', { status: 307, headers: { location: '/login' } }), Response.json({ on: false })]) assert.deepEqual(await says(r), { on: false });
+  for (const status of [500, 503, 429]) assert.equal(await says(new Response('', { status })), null);
+  assert.equal(await says(new Response('<html>', { status: 200 })), null);
+  assert.equal(await askMise('http://mise', async () => { throw new TypeError('no network'); }), null);
 });
 
 test('the pages are built from the carte alone', () => {
   const m = menu();
-  Object.assign(m[0].items[0], { soldOut: true, limited: true, left: 2 });
-  const { categories } = apart(m);
-  assert.deepEqual(menuParts(categories).parts, menuParts(menu()).parts);
-});
-
-test('a build is skipped when only tonight changed, and never when in doubt', () => {
-  const docs = [{ _id: 'd1', _rev: 'a', _updatedAt: 'x', name: 'Soup', price: 290, soldOut: false }];
-  const mark = markOf(docs);
-  assert.equal(markOf([{ ...docs[0], _rev: 'b', _updatedAt: 'y', soldOut: true, autoSoldOut: true, left: 3, leftUntil: 'z', limited: true }]), mark);
-  assert.equal(markOf([{ price: 290, name: 'Soup', _id: 'd1' }]), mark);
-  assert.notEqual(markOf([{ ...docs[0], price: 310 }]), mark);
-  const env = { VERCEL_ENV: 'production', VERCEL_GIT_PREVIOUS_SHA: 'c1', VERCEL_GIT_COMMIT_SHA: 'c1' };
-  assert.equal(skips({ env, live: mark, now: mark }), true);
-  assert.equal(skips({ env, live: mark, now: 'other' }), false);
-  assert.equal(skips({ env, live: undefined, now: undefined }), false);
-  assert.equal(skips({ env: { ...env, VERCEL_GIT_COMMIT_SHA: 'c2' }, live: mark, now: mark }), false);
-  assert.equal(skips({ env: { ...env, VERCEL_GIT_PREVIOUS_SHA: '' }, live: mark, now: mark }), false);
-  assert.equal(skips({ env: { ...env, VERCEL_ENV: 'preview' }, live: mark, now: mark }), false);
+  m[0].items[0].soldOut = true;
+  assert.deepEqual(menuParts(apart(m).categories).parts, menuParts(menu()).parts);
 });
 
 test('an error or an empty menu is a 503 nobody keeps', async () => {

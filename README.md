@@ -68,23 +68,22 @@ Studio lives at https://bisoubangkok.sanity.studio.
 
 `/menu` is built in advance, then follows Sanity while guests read it.
 `static/menu/live.js` asks `/api/menu-live` for a short mark of the menu at
-opening, when the guest comes back, and every 30 seconds. When the mark moved it
+opening, when the guest comes back, and every 15 seconds. When the mark moved it
 takes the fresh menu and changes only the cards that changed. An error or an
 empty menu changes nothing.
 
 Build and live address draw with the same code, `scripts/menu-render.mjs`. Change
 a card there and both follow. `npm test` covers it.
 
-In Sanity, `soldOut` greys a dish, `suspended` takes it off the menu. `limited` and
-`left` say "Limited" or "3 left"; a `left` of 0 is sold out, and a count ends at
-`leftUntil`.
+**The carte is in Sanity, the night is in Mise.** Names, prices, photos and
+`suspended` (off the menu) are the carte: a publish builds the site again, and
+/menu follows at once. Sold out, limited, how many are left and the hour of a last
+order are the night: the team says them in Mise, `scripts/tonight.mjs` asks Mise,
+and `live.js` lays the answer over /menu and the home page. The night is never
+built into a page, so it costs no build.
 
-Those four are TONIGHT, and tonight is never built into a page. The pages hold the
-carte alone; `live.js` lays tonight over it, on /menu and on the home page. So a
-dish sold out costs no build: `vercel.json` runs `scripts/build-mark.mjs` first,
-which skips a build when only tonight changed. Known limit: a price changed and
-put back within the minute a build takes can leave the old build's price on the
-home page until the next publish. /menu itself always follows.
+Until Mise holds this menu (its address then answers 404), the `soldOut` switch of
+the studio and the list LAST_ORDERS in `scripts/tonight.mjs` say the night.
 
 ## Brand identity
 

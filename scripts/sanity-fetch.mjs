@@ -58,9 +58,7 @@ const MENU_QUERY = `*[_type == "menuCategory"] | order(order asc){
     price,
     priceNote,
     soldOut,
-    limited,
-    left,
-    leftUntil,
+    autoSoldOut,
     tags,
     "image": image{
       "url": asset->url,
@@ -87,31 +85,28 @@ const TEAM_QUERY = `*[_type == "teamMember"] | order(order asc){
 // the editing surface for menu + team + site settings only.
 
 /**
- * THE CARTE, AND TONIGHT, APART. What a guest can order changes ten times a
+ * THE CARTE, AND TONIGHT, APART. What a guest can order changes forty times a
  * night, and the carte once a month. So the pages are built from the carte
- * alone, and tonight is laid over it while guests read (api/menu-live.mjs,
- * static/menu/live.js): sold out, limited, or how many are left.
+ * alone, and tonight is laid over it while guests read (scripts/tonight.mjs,
+ * api/menu-live.mjs, static/menu/live.js).
  *
- * A count of plates ends with the night it was made for (leftUntil). None left
- * is sold out, whoever wrote it.
+ * `soldOut` is the switch of the studio, read until Mise holds this menu. One
+ * that a timed job turned on (autoSoldOut) was nobody's choice.
  */
-export function apart(categories, now = Date.now()) {
-  const tonight = {};
+export function apart(categories) {
+  const soldOut = new Set();
   for (const cat of categories) {
     for (const it of cat.items || []) {
-      const ended = Boolean(it.leftUntil) && now >= Date.parse(it.leftUntil);
-      const left = Number.isInteger(it.left) && it.left >= 0 && !ended ? it.left : null;
-      if (it.soldOut === true || left === 0) tonight[it._id] = { out: 1 };
-      else if (left !== null) tonight[it._id] = { left };
-      else if (it.limited === true) tonight[it._id] = { few: 1 };
-      for (const field of ['soldOut', 'limited', 'left', 'leftUntil']) delete it[field];
+      if (it.soldOut === true && it.autoSoldOut !== true) soldOut.add(it._id);
+      delete it.soldOut;
+      delete it.autoSoldOut;
     }
   }
-  return { categories, tonight };
+  return { categories, soldOut: [...soldOut] };
 }
 
 /**
- * The menu and tonight, read for a page a guest is looking at (api/menu-live.mjs).
+ * The carte, read for a page a guest is looking at (api/menu-live.mjs).
  * Through Sanity's CDN: it is refreshed on every publish, and its monthly quota
  * is four times the direct one. Strict on purpose: it throws, it never answers
  * an empty menu in place of an error.
