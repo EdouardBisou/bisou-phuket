@@ -69,7 +69,9 @@ test('until then the switch of the studio says it, but never one a timed job tur
   const m = menu();
   m[0].items[0].soldOut = true;
   Object.assign(m[0].items[1], { soldOut: true, autoSoldOut: true });
-  assert.deepEqual((await (await get(async () => m)).json()).tonight, { d1: { out: 1 } });
+  // by name: after the hour of a last order the dishes of LAST_ORDERS are out as well
+  const { d1, d2 } = (await (await get(async () => m)).json()).tonight;
+  assert.deepEqual([d1, d2], [{ out: 1 }, undefined]);
 });
 
 test('one that fails leaves the other standing', async () => {
@@ -90,6 +92,13 @@ test('a last order stops the dish at its hour, through midnight, until the day b
   assert.deepEqual(at('2026-12-26T16:30:00Z'), { out: 1 });
   assert.deepEqual(at('2026-12-26T21:59:00Z'), { out: 1 });
   assert.equal(at('2026-12-26T22:00:00Z'), undefined);
+});
+
+test('off the menu rules over everything else, and the page is told to hide the card', async () => {
+  const said = { on: true, timeZone: 'Asia/Bangkok', dayStartsAt: 300, dishes: { d1: { off: true, out: true, lastOrder: '00:01' }, d2: { out: true } } };
+  assert.deepEqual(tonightFrom(said), { d1: { off: 1 }, d2: { out: 1 } });
+  const r = await get(async () => menu(), 'version', async () => said);
+  assert.deepEqual((await r.json()).tonight, { d1: { off: 1 }, d2: { out: 1 } });
 });
 
 test('a count ends with its night', () => {

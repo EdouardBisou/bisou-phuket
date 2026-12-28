@@ -2668,6 +2668,11 @@ html[data-menu-lang="ru"] .pm-dish.is-sold-out .pm-dish__media-wrap::after { con
 }
 html[data-menu-lang="ru"] .menu__item.is-sold-out .menu__item-name::after { content: "Нет в наличии"; }
 
+/* OFF THE MENU: the team took the dish off in Mise (static/menu/live.js). No guest sees it until they put it
+   back, and a heading never stands over nothing. */
+.is-off,
+:is(.pm-cat, .pm-diet__block, .menu__category):has(.is-off):not(:has([data-item-id]:not(.is-off))) { display: none !important; }
+
 /* LIMITED, or how many are left. Laid over the card by static/menu/live.js, in
    the place where Sold out stands: a dish is never both. */
 .pm-few {

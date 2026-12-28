@@ -184,13 +184,15 @@ export function renderMenu(categories, { kinds = ['food', 'drink', 'wine'] } = {
 }
 
 /**
- * Tonight, in the words a guest reads, by dish: sold out (the page greys the
+ * Tonight, in the words a guest reads, by dish: off the menu (the page hides
+ * the card, there is nothing to read), sold out (the page greys the
  * card and says it), limited, or how many are left. Russian: to be proofread by
  * a native speaker, like every translation here.
  */
 export function tonightWords(tonight) {
   return Object.fromEntries(
     Object.entries(tonight).map(([id, state]) => {
+      if (state.off) return [id, { off: 1 }];
       if (state.out) return [id, { out: 1 }];
       const few = state.left == null ? bi('Limited', 'Количество ограничено') : bi(`${state.left} left`, `Осталось: ${state.left}`);
       return [id, { few }];

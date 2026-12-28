@@ -4,8 +4,9 @@
    true now: at opening, when the guest comes back to the page, and every 15
    seconds while it is on screen. Two things come back:
 
-     tonight   what is sold out, limited, or nearly gone. It is laid over the
-               cards at once. Null when nobody knows: nothing moves.
+     tonight   what is off the menu, sold out, limited, or nearly gone. It is
+               laid over the cards at once. Null when nobody knows: nothing
+               moves.
      mark      a short mark of the carte. When it is not the page's own, the
                fresh menu follows (api/menu-live.mjs, drawn by the same code as
                the build) and only what changed is changed.
@@ -134,12 +135,13 @@
 
   /* ---------- Tonight, over the carte ---------- */
   // Sold out is a class: the stylesheet greys the card and says it in the
-  // guest's language. A dish there is little of gets a small tag of its own.
+  // guest's language. Off the menu is one too: the card is hidden until the
+  // team puts it back. A dish there is little of gets a small tag of its own.
   const TAG_AT = '.pm-dish__media-wrap, .menu__item-name, .pm-diet__name';
   let laid = '{}';
   let known = {};
   function lift() {
-    zones.flatMap(cards).forEach((c) => c.classList.remove('is-sold-out'));
+    zones.flatMap(cards).forEach((c) => c.classList.remove('is-sold-out', 'is-off'));
     document.querySelectorAll('[data-tonight]').forEach((t) => t.remove());
     laid = '{}';
   }
@@ -152,8 +154,8 @@
     zones.flatMap(cards).forEach((card) => {
       const state = known[card.dataset.itemId];
       if (!state) return;
-      if (state.out) {
-        card.classList.add('is-sold-out');
+      if (state.off || state.out) {
+        card.classList.add(state.off ? 'is-off' : 'is-sold-out');
         return;
       }
       const place = card.querySelector(TAG_AT);
@@ -163,6 +165,12 @@
       tag.dataset.tonight = '';
       tag.innerHTML = state.few;
       place.append(tag);
+    });
+    // A category with nothing left on it leaves the row of chips, as the
+    // stylesheet hides its heading.
+    document.querySelectorAll('[data-chip]').forEach((chip) => {
+      const cat = document.getElementById(chip.dataset.chip);
+      chip.classList.toggle('is-off', !!cat && !!cat.querySelector('.is-off') && !cat.querySelector('[data-item-id]:not(.is-off)'));
     });
     document.dispatchEvent(new CustomEvent('bisou:tonight'));
   }

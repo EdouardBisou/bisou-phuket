@@ -6,6 +6,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/menu-live.mjs": { "regions": ["sin1"] }
+  },
   "redirects": [
     {
       "source": "/food",

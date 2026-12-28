@@ -2,8 +2,8 @@
  * TONIGHT: what a guest can order at this minute.
  *
  * The carte (names, prices, photos) is in Sanity. The night (sold out, limited,
- * how many are left, the hour of a last order) is said by the team in Mise, and
- * asked there. Two answers, two owners, never two truths for one thing.
+ * how many are left, off the menu, the hour of a last order) is said by the team
+ * in Mise, and asked there. Two answers, two owners, never two truths for one thing.
  *
  *   Mise holds this menu       its word, and nothing else.
  *   Mise does not (yet)        the Sold out switch of Sanity, and LAST_ORDERS.
@@ -45,14 +45,15 @@ const minuteOf = (hour) => Number(hour.slice(0, 2)) * 60 + Number(hour.slice(3, 
 const wallMinute = (now, timeZone) =>
   minuteOf(new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now));
 
-/** The rules, worked out for this minute: { id: { out: 1 } | { left: 3 } | { few: 1 } }. */
+/** The rules, worked out for this minute: { id: { off: 1 } | { out: 1 } | { left: 3 } | { few: 1 } }. */
 export function tonightFrom(said, now = Date.now()) {
   const since = (minute) => (minute - said.dayStartsAt + DAY) % DAY;
   const wall = since(wallMinute(now, said.timeZone));
   const out = {};
   for (const [id, d] of Object.entries(said.dishes)) {
     const stopped = /^\d\d:\d\d$/.test(d.lastOrder || '') && wall >= since(minuteOf(d.lastOrder));
-    if (d.out || stopped) out[id] = { out: 1 };
+    if (d.off) out[id] = { off: 1 };
+    else if (d.out || stopped) out[id] = { out: 1 };
     else if (Number.isInteger(d.left) && d.left > 0 && !(d.until && now >= Date.parse(d.until))) out[id] = { left: d.left };
     else if (d.few) out[id] = { few: 1 };
   }
