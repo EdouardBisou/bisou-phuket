@@ -8,7 +8,9 @@
  * can order now: sold out, limited, how many are left (scripts/tonight.mjs). They
  * travel apart, so a dish sold out costs a phone a few bytes and the site no
  * build. Each stands without the other: a carte that cannot be read leaves
- * tonight true, and `tonight` is null when nobody knows.
+ * tonight true, and `tonight` is null when nobody knows. Mise is asked first: it
+ * says when something was last changed there, so the carte is read as it is now
+ * and not as Sanity remembers it.
  *
  * Drawn by the code that writes the static page (scripts/menu-render.mjs), so a
  * fresh card and a built card are the same card. Every phone in the room shares
@@ -35,19 +37,17 @@ export function menuLive(read, night = askMise) {
     if (request.method !== 'GET') return answer({ error: 'method not allowed' }, 405, 'no-store');
     const part = new URL(request.url, 'http://site').searchParams.get('part') || 'version';
     if (!['version', 'menu'].includes(part)) return answer({ error: 'unknown part' }, 400, 'no-store');
-    const asked = part === 'info' ? null : night();
+    const said = part === 'info' ? null : await night();
     try {
-      const { categories, soldOut } = apart(await read());
+      const { categories, soldOut } = apart(await read(said && said.at));
       const dishes = categories.filter((c) => c.kind === 'food').reduce((n, c) => n + (c.items || []).length, 0);
       if (!dishes) throw new Error('the menu came back with no dish');
       const live = menuParts(categories);
-      const said = await asked;
       const now = { mark: live.mark, tonight: said && tonightWords(tonightFrom(said.on ? said : fromStore(soldOut))) };
       return answer(part === 'menu' ? { ...now, parts: live.parts } : now, 200, SHARED);
     } catch (error) {
       console.error('[menu-live]', error && error.message);
-      const said = part === 'version' ? await asked : null;
-      if (said && said.on) return answer({ mark: null, tonight: tonightWords(tonightFrom(said)) }, 200, SHARED);
+      if (part === 'version' && said && said.on) return answer({ mark: null, tonight: tonightWords(tonightFrom(said)) }, 200, SHARED);
       return answer({ error: 'the menu could not be read' }, 503, 'no-store');
     }
   };

@@ -146,8 +146,19 @@ test('only reading, and only the known parts', async () => {
 
 test('the menu read leaves out what is taken off, and never turns an error into an empty menu', async () => {
   let asked = '';
-  await fetchMenu({ fetch: async (q) => { asked = q; return menu(); } });
+  await fetchMenu(undefined, { fetch: async (q) => { asked = q; return menu(); } });
   assert.match(asked, /suspended != true/);
-  await assert.rejects(fetchMenu({ fetch: async () => { throw new Error('down'); } }));
-  await assert.rejects(fetchMenu({ fetch: async () => null }));
+  await assert.rejects(fetchMenu(undefined, { fetch: async () => { throw new Error('down'); } }));
+  await assert.rejects(fetchMenu(undefined, { fetch: async () => null }));
+});
+
+test('a change made in Mise makes a new question for Sanity, which keeps its answers for a minute', async () => {
+  const asked = [];
+  const read = (at) => fetchMenu(at, { fetch: async (q, params) => { asked.push(params); return menu(); } });
+  const said = (at) => async () => ({ on: true, timeZone: 'Asia/Bangkok', dayStartsAt: 300, at, dishes: {} });
+  await get(read, 'version', said(1798490000123));
+  await get(read, 'menu', said(1798490007456));
+  await get(read, 'version', NOT_YET);
+  await get(read, 'version', async () => null);
+  assert.deepEqual(asked, [{ at: 1798490000123 }, { at: 1798490007456 }, {}, {}]);
 });

@@ -107,12 +107,15 @@ export function apart(categories) {
 
 /**
  * The carte, read for a page a guest is looking at (api/menu-live.mjs).
- * Through Sanity's CDN: it is refreshed on every publish, and its monthly quota
- * is four times the direct one. Strict on purpose: it throws, it never answers
- * an empty menu in place of an error.
+ * Through Sanity's CDN, whose monthly quota is four times the direct one. But it
+ * keeps an answer for a minute or two after a change (measured 2026-12-29: more
+ * than 70 seconds). So the question carries `at`, the moment of the last change
+ * made in Mise (tonight.mjs): a new number is a new question, and Sanity reads
+ * again. Strict on purpose: it throws, it never answers an empty menu in place
+ * of an error.
  */
-export async function fetchMenu(client = sanity.withConfig({ useCdn: true })) {
-  const categories = await client.fetch(MENU_QUERY);
+export async function fetchMenu(at, client = sanity.withConfig({ useCdn: true })) {
+  const categories = await client.fetch(MENU_QUERY, at ? { at } : {});
   if (!Array.isArray(categories)) throw new Error('the menu read is not a list');
   return categories;
 }
